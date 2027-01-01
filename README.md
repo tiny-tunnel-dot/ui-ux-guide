@@ -24,6 +24,8 @@ Open one, copy all of it, paste it into a chat with your AI, and type "Follow th
 Install the skill in the skills/ux-check folder of https://github.com/tiny-tunnel-dot/ui-ux-guide for all my projects. Copy the whole folder, and read it first.
 ```
 
+If your tool asks whether it may save the files, say yes.
+
 Or download this repo and copy the [`skills/ux-check`](skills/ux-check) folder yourself:
 
 | Tool | Put the folder in |
