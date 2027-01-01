@@ -1,0 +1,66 @@
+kind: rule
+status: done
+name: Smaller corners inside bigger ones
+line: The outer corner minus the gap: <b>30 − 20 = 10</b>.
+number: 30 −| 20 = 10
+backing: Rule of thumb
+
+== broken: drawing ==
+<div class="top">Lost and found</div>
+<div class="yard"><div class="card">
+  <svg class="art" viewBox="0 0 252 196"><use href="#smaller-corners-inside-bigger-ones-glove"/></svg>
+  <div class="name">One left glove</div>
+  <div class="says">Found on Sunday at hole 7</div>
+  <i class="spot"></i><i class="spot"></i>
+  <div class="btn same">It’s mine</div>
+</div></div>
+
+== broken: says ==
+A Lost and found page with one card on it: a picture of a left golf glove, the words Found on Sunday at hole 7, and a button, It’s mine. The card has round corners and the button’s are just as round. At the two bottom corners the gap between them is filled in yellow, and it swells at the bend.
+
+== broken: caption ==
+The card and the button both have 30px corners. The gap between them, in yellow, swells at each bend.
+
+== followed: drawing ==
+<div class="top">Lost and found</div>
+<div class="yard"><div class="card">
+  <svg class="art" viewBox="0 0 252 196"><use href="#smaller-corners-inside-bigger-ones-glove"/></svg>
+  <div class="name">One left glove</div>
+  <div class="says">Found on Sunday at hole 7</div>
+  <i class="spot"></i><i class="spot"></i>
+  <div class="btn less">It’s mine</div>
+</div></div>
+
+== followed: says ==
+The same card and the same button, but the button’s corners are much less round than the card’s. The yellow gap stays the same width round each bend.
+
+== followed: caption ==
+The button’s corners are 10px now. The yellow gap stays 20px round each bend.
+
+== why ==
+When both corners are just as round, the gap between them swells at the bend, and the button looks like it came from somewhere else.
+
+== check it ==
+Find a button or picture near the round corner of a card. Follow the gap between them round the bend with your eye. If it gets fatter or thinner there, the corners don’t match.
+
+== tell your ai ==
+When one rounded box sits inside another, make the inside corner the outside corner minus the gap between them. In a card with 24px corners, a button 16px from the edge gets 8px corners. If the gap is as big as the corner or bigger, they don’t have to match. Just don’t make the inside corner the rounder one.
+
+== source ==
+It’s one designer’s advice, not a standard. The 30, 20 and 10 are his example. The 24, 16 and 8 are ours, and so is what to do when the gap is as big as the corner or bigger.
+<a href="https://anthonyhobday.com/sideprojects/saferules/">Safe rules on anthonyhobday.com</a>
+
+== symbols ==
+<g id="smaller-corners-inside-bigger-ones-glove"><path fill="var(--dark)" d="M0 0h252v196H0z"/><g fill="var(--screen)"><rect x="82" y="38" width="20" height="90" rx="10"/><rect x="104" y="22" width="20" height="100" rx="10"/><rect x="126" y="18" width="20" height="100" rx="10"/><rect x="148" y="30" width="20" height="90" rx="10"/><path d="M82 88h86v24l22-26q8-8 15-2t0 16l-37 52v44H88v-40q-6-14-6-32z"/></g><path fill="var(--light)" d="M88 160h80v36H88z"/><path fill="var(--ink)" d="M88 158h80v4H88zM128 140h40v16h-40q-8-8 0-16z"/><path fill="none" stroke="var(--dark)" stroke-width="2" d="M103 84v26M125 84v26M147 84v26"/><g fill="var(--dark)"><circle cx="92" cy="118" r="2.5"/><circle cx="114" cy="118" r="2.5"/><circle cx="136" cy="118" r="2.5"/><circle cx="157" cy="118" r="2.5"/></g></g>
+
+== style ==
+/* The card's line goes round the yellow too, so the yellow only needs its own where it stops */
+.yard { flex: 1; padding: 16px; background: var(--light); }
+.card { position: relative; height: 100%; overflow: clip; border: 2px solid var(--ink); border-radius: 30px; background: var(--screen); }
+.name { padding: 16px 18px 0; font-weight: 900; font-size: 24px; line-height: 1; }
+.says { padding: 8px 18px; }
+.spot { position: absolute; left: 0; bottom: 0; width: 50px; height: 52px; outline: 0; box-shadow: inset -2px 2px var(--ink); }
+.spot + .spot { left: auto; right: 0; box-shadow: inset 2px 2px var(--ink); }
+.btn { position: absolute; inset: auto 18px 18px; height: 64px; }
+.same { border-radius: 30px; }
+.less { border-radius: 10px; }

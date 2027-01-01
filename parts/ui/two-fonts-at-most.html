@@ -1,0 +1,65 @@
+kind: rule
+status: done
+name: Two fonts at most
+line: <b>2</b> on the whole screen, and no third.
+number: 2
+backing: Rule of thumb
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 168"><use href="#two-fonts-at-most-crab"/></svg>
+<div class="bill">
+  <div class="big">Crab<br>feed</div><b class="spot">Font 1</b>
+  <svg class="i"><path style="stroke-width:5" d="M14 2H2v9h12v9H0M22 22V2h12v20M22 13h12M39 2h17M47 2v20M84 2H72v18h12v-9H72M102 22V2h12v11h-12M122 22V2h18v20M131 2v14"/></svg><b class="spot">Font 2</b>
+  <svg class="i"><path style="stroke-width:3;stroke-linecap:round" d="M6 1Q5 12 2 22M1 5C12-5 20 6 6 11C22 9 16 25 2 22M24 11C20 22 24 24 28 20Q31 17 32 11Q29 22 34 22Q38 21 42 3Q36 22 42 22Q46 21 50 3Q44 22 50 22Q53 22 55 18C64 14 60 9 57 12C52 18 56 24 61 21Q66 18 67 10Q70 14 74 12Q70 22 75 22M37 10h17M92 11C88 22 92 24 96 20Q99 17 100 11Q97 22 102 21Q106 18 108 11L103 30M107 14C114 6 120 14 114 20Q110 23 106 20M128 1L125 15M124 22v.1"/></svg><b class="spot">Font 3</b>
+  <svg class="i"><use href="#two-fonts-at-most-fat" stroke-width="9"/><use href="#two-fonts-at-most-fat" stroke="var(--dark)" stroke-width="4"/></svg><b class="spot">Font 4</b>
+  <div>Boathouse 3</div><b class="spot">Font 5</b>
+</div>
+
+== broken: says ==
+A poster for a crab feed, with a smiling crab at the top. Crab feed, Sat 6 PM, Butter up!, $45 and Boathouse 3 are each in different letters: heavy, square, handwritten, hollow and plain. Yellow tags count them, from Font 1 to Font 5.
+
+== broken: caption ==
+Five fonts on one poster. The yellow tags count them, and each line looks like it’s from a different party.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 168"><use href="#two-fonts-at-most-crab"/></svg>
+<div class="bill">
+  <div class="big">Crab<br>feed</div><b class="spot">Font 1</b>
+  <div class="mid">SAT 6 PM</div><b class="spot">Font 2</b>
+  <div class="mid">Butter up!</div><b class="spot">Font 2</b>
+  <div class="mid">$45</div><b class="spot">Font 2</b>
+  <div>Boathouse 3</div><b class="spot">Font 2</b>
+</div>
+
+== followed: says ==
+The same poster with the same words in the same places. The headline is in one font and the other four lines share a second one. The yellow tags read Font 1, then Font 2 four times.
+
+== followed: caption ==
+One font for the headline and one for the rest. Now it looks like one poster.
+
+== why ==
+Every extra font is one more voice talking at once. Past two, a page can look thrown together.
+
+== check it ==
+Find the same letter in a few places, such as a small “a”. Bold doesn’t count. If you find more than two different shapes, there are too many fonts.
+
+== tell your ai ==
+Use 2 fonts at most on the whole screen: one for headlines, one for everything else. To make something stand out, change its size, or how bold it is. Never add a third font.
+
+== source ==
+It’s on Anthony Hobday’s list of design rules that are safe to follow, and he says to break one if you’ve a good reason. Which font goes where is our own advice.
+<a href="https://anthonyhobday.com/sideprojects/saferules/">Safe rules on anthonyhobday.com</a>
+
+== symbols ==
+<g id="two-fonts-at-most-half"><path fill="var(--light)" d="M-1 58C40 57 76 72 78 96C66 128 34 140-1 140zM92 60C62 50 66 12 106 6L98 32L124 18C134 46 116 66 92 60z"/><path fill="none" stroke="var(--light)" stroke-width="9" d="M60 84Q92 84 95 56M68 100l36-4 14 20M62 114l32 6 8 22M48 126l24 12 4 22M18 64V44"/><circle cx="18" cy="42" r="9" fill="var(--screen)"/><circle cx="18" cy="42" r="4" fill="var(--ink)"/><path fill="none" stroke="var(--dark)" stroke-width="4" d="M-1 116Q18 116 28 102M36 78l10 6"/></g>
+<g id="two-fonts-at-most-crab"><use href="#two-fonts-at-most-half" transform="translate(144 4)"/><use href="#two-fonts-at-most-half" transform="translate(144 4) scale(-1 1)"/></g>
+<path id="two-fonts-at-most-fat" stroke-linecap="round" stroke-linejoin="round" d="M17 5C10 0 3 3 4 7S17 11 17 16S8 22 3 18M10-1v24M41 22V1L29 15h17M71 2H61L59 10C67 6 74 10 73 15S65 23 58 19"/>
+
+== style ==
+--h: 504px;
+.art { background: var(--dark); }
+.bill { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: space-between; padding: 8px 16px 24px; background: var(--dark); color: var(--pale); }
+.bill svg { width: 160px; height: 32px; padding: 5px 0 0 3px; overflow: visible; }
+.big { font-family: var(--head); font-weight: 900; font-stretch: 60%; font-size: 60px; line-height: 1; text-transform: uppercase; }
+.mid { font-size: 30px; line-height: 32px; font-weight: 800; }
+.bill b { padding: 0 8px; font-size: 14px; line-height: 24px; }

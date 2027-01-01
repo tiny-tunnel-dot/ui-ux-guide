@@ -1,0 +1,65 @@
+kind: rule
+status: done
+name: Movement that’s quick
+line: Between <b>0.1 and 0.4</b> seconds.
+number: 0.1 and 0.4
+backing: Rule of thumb
+
+== broken: drawing ==
+<div class="top">Tap, and the menu opens</div>
+<div class="line"><b>Tap</b><b>0.2 sec</b><b>0.7 sec</b><b>1.2 sec</b><i class="spot slow"></i></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu start"></div></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu half">Food<br>Drinks<br>Events</div></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu">Food<br>Drinks<br>Events</div></div>
+
+== broken: says ==
+A time line running down the side, with a picture of the screen at three moments after a tap. At 0.2 seconds only the edge of a side menu shows. At 0.7 it’s about halfway in. At 1.2 it’s open: Food, Drinks, Events. A long yellow bar runs from the tap all the way to 1.2 seconds.
+
+== broken: caption ==
+The yellow bar is the wait: 1.2 seconds before the menu is open. At 0.7 it’s still sliding in.
+
+== followed: drawing ==
+<div class="top">Tap, and the menu opens</div>
+<div class="line"><b>Tap</b><b>0.2 sec</b><b>0.7 sec</b><b>1.2 sec</b><i class="spot"></i></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu">Food<br>Drinks<br>Events</div></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu">Food<br>Drinks<br>Events</div></div>
+<div class="shot"><svg><use href="#movement-thats-quick-page"/></svg><div class="menu">Food<br>Drinks<br>Events</div></div>
+
+== followed: says ==
+The same time line and the same three moments. The menu is already open at 0.2 seconds, and it stays open at 0.7 and 1.2. The yellow bar is short: it runs from the tap to 0.2 seconds.
+
+== followed: caption ==
+The yellow bar stops at 0.2 seconds. The menu is open, and you’re already choosing.
+
+== why ==
+Movement shows people what changed. But they see the same menu slide in again and again, and a slow one makes them wait every time. Big movements can also make some people dizzy.
+
+== check it ==
+Tap a menu and say “one” out loud. It should be open before you’ve finished the word. If you’re waiting for it, it’s too slow.
+
+== tell your ai ==
+If something can just change at once, let it. When it moves, keep it between 0.1 and 0.4 seconds: about 0.1 for a small switch, 0.2 to 0.3 for a menu or a pop-up. If someone has asked their phone or computer for less movement, show the change with no movement at all.
+
+== source ==
+Nielsen Norman Group gives 0.1 to 0.4 seconds for most movement, and says to take it out for people who’ve asked for less. Google’s older guide says that on a phone, more than 0.4 may feel too slow. Letting things change at once is our own advice, and saying “one” is our own test.
+<a href="https://www.nngroup.com/articles/animation-duration/">Animation duration on nngroup.com</a>
+<a href="https://m1.material.io/motion/duration-easing.html">Duration and easing on m1.material.io</a>
+
+== symbols ==
+<symbol id="movement-thats-quick-page" viewBox="0 0 160 144"><path fill="var(--light)" d="M0 0h160v144H0z"/><circle cx="26" cy="32" r="14" fill="var(--screen)"/><path fill="var(--dark)" d="M0 108q50-34 100-14t60-8v58H0z"/><path fill="var(--ink)" d="M14 60h4v42h-4zM18 60l22 8-22 8z"/></symbol>
+
+== style ==
+/* 320px of line is one second, and each picture's middle sits at its own time */
+--h: 544px;
+.top { min-height: 48px; }
+.line { position: absolute; left: 16px; top: 72px; width: 80px; height: 384px; display: grid; grid-template-rows: 64px 160px 160px 0; border-right: 2px solid var(--ink); }
+.line b { position: relative; width: 96px; height: 24px; margin-top: -12px; font-size: 14px; line-height: 24px; }
+.line b::after { content: ""; position: absolute; right: 0; top: 11px; width: 32px; height: 2px; background: var(--ink); }
+.line b:first-child::after { right: 16px; width: 16px; }
+.line i { position: absolute; right: -9px; width: 16px; height: 64px; }
+.line .slow { height: 384px; }
+.shot { flex: none; position: relative; margin: 16px 16px 0 112px; height: 144px; overflow: clip; outline: 2px solid var(--ink); }
+.shot svg { width: 160px; height: 144px; }
+.menu { position: absolute; inset: 0 0 0 auto; width: 112px; padding: 3px 8px; background: var(--ink); color: var(--screen); font-weight: 700; line-height: 46px; }
+.half { right: -47px; }
+.start { right: -93px; }

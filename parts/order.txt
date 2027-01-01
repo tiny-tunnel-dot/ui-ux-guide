@@ -1,0 +1,111 @@
+# ui
+
+## Text #text
+text-big-enough-to-read
+text-that-stands-out
+lines-that-arent-too-wide
+paragraphs-that-start-at-the-same-edge
+loose-paragraphs-tight-headlines
+prices-that-line-up
+two-fonts-at-most
+
+## Color #color
+color-is-never-the-only-clue
+one-color-one-job
+words-you-can-read-on-any-photo
+no-gray-text-on-a-colored-background
+
+## Space #space
+the-main-thing-shows-first
+more-space-between-groups-than-inside-them
+gaps-from-one-short-list
+everything-lines-up-with-something
+no-box-inside-a-box
+
+## Pictures and shapes #pictures
+photos-cropped-never-stretched
+smaller-corners-inside-bigger-ones
+one-icon-family
+
+## Buttons and forms #buttons
+one-main-button
+buttons-a-thumb-can-hit
+labels-that-stay-put
+a-word-with-every-icon
+
+## Phones and movement #phones
+nothing-scrolls-sideways
+nothing-jumps-while-it-loads
+movement-thats-quick
+
+# ux
+
+## What we notice #notice
+law-of-proximity
+law-of-common-region
+law-of-similarity
+law-of-uniform-connectedness
+law-of-pragnanz
+law-of-closure
+law-of-continuity
+von-restorff-effect
+selective-attention
+stroop-effect
+aesthetic-usability-effect
+
+## How we choose #choose
+hicks-law
+choice-overload
+analysis-paralysis
+principle-of-least-effort
+cognitive-bias
+occams-razor
+pareto-principle
+campbells-law
+
+## How we act #act
+fittss-law
+accot-zhai-steering-law
+simon-effect
+doherty-threshold
+feedback
+postels-law
+constraints
+parkinsons-law
+flow
+
+## What we expect #expect
+jakobs-law
+mental-model
+conceptual-model
+affordances
+signifiers
+discoverability
+mapping
+cognitive-dissonance
+paradox-of-the-active-user
+teslers-law
+
+## What we can hold in mind #hold
+cognitive-load
+working-memory
+short-term-memory
+millers-law
+chunking
+serial-position-effect
+
+## What keeps us going #keep
+goal-gradient-effect
+zeigarnik-effect
+peak-end-rule
+
+## How to find out #find
+user-interview
+contextual-inquiry
+ux-survey
+user-personas
+affinity-mapping
+journey-mapping
+card-sorting
+design-principles
+usability-test

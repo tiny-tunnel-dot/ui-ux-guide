@@ -1,0 +1,61 @@
+kind: law
+name: Choice Overload
+line: Offer too many near-twins and people walk away, or wish they’d picked another.
+
+== broken: drawing ==
+<div class="scr" style="--h:334px">
+  <div class="ab">Party packages</div>
+  <div class="two packs">
+    <span class="tl"><b>Silver</b><span class="hl">$410, 2.5 hours</span></span><span class="tl"><b>Silver Plus</b><span class="hl">$425, 2.5 hours</span></span><span class="tl"><b>Silver Select</b><span class="hl">$430, 3 hours</span></span><span class="tl"><b>Gold Lite</b><span class="hl">$440, 2.5 hours</span></span><span class="tl"><b>Gold</b><span class="hl">$445, 3 hours</span></span><span class="tl"><b>Gold Plus</b><span class="hl">$455, 3 hours</span></span><span class="tl"><b>Gold Select</b><span class="hl">$460, 3 hours</span></span><span class="tl"><b>Platinum Lite</b><span class="hl">$470, 3 hours</span></span>
+  </div>
+  <span class="btn o low">Not today, thanks</span>
+</div>
+
+== broken: caption ==
+Eight, a few dollars apart. Which one? Maybe not today.
+
+== followed: drawing ==
+<div class="scr" style="--h:334px">
+  <div class="ab">Party packages</div>
+  <div class="cmp">
+    <span></span><b>Small</b><b>Classic</b><b>Big</b>
+    <span class="l">Guests</span><span>10</span><span>20</span><span>40</span>
+    <span class="l">Hours</span><span>2</span><span>3</span><span>5</span>
+    <span class="l">Food</span><span>Snacks</span><span>Buffet</span><span>Dinner</span>
+    <span class="l">Price</span><span>$180</span><span>$420</span><span>$950</span>
+  </div>
+  <div class="picks"><span class="btn o">Pick</span><span class="btn o">Pick</span><span class="btn o">Pick</span></div>
+  <span class="btn o low">Not today, thanks</span>
+</div>
+
+== followed: caption ==
+Three, and every line is a real difference.
+
+== when it matters ==
+People have to compare and commit: packages, plans, memberships, rooms.
+
+== broken when ==
+The options differ by a hair, so people put it off, leave, or book one and keep wondering about the others.
+
+== do this ==
+Offer a few that are plainly different and line them up on what people care about. If two are nearly the same, drop one.
+
+== in short ==
+When people have to compare packages, plans or rooms, offer a few that are plainly different and line them up on what people care about. If two are nearly the same, drop one.
+
+== source ==
+Alvin Toffler wrote about “overchoice” in his 1970 book Future Shock. <a href="https://lawsofux.com/choice-overload/">Choice Overload on lawsofux.com</a>
+
+== style ==
+.low { inset-inline: 12px; }  /* as wide as the packages above it */
+.packs { padding: 9px 12px; gap: 6px; }
+.packs .tl { padding: 8px; gap: 1px; align-items: start; line-height: 1.2; }
+.packs .hl { font-weight: 600; }
+.cmp { display: grid; grid-template-columns: 60px repeat(3, 1fr); margin: 4px 12px 0; }
+.picks { display: grid; grid-template-columns: 60px repeat(3, 1fr); margin: 8px 12px 0; }  /* the table's own columns, so each button is under its package */
+.picks .btn { margin-inline: 4px; }
+.picks .btn:first-child { grid-column: 2; }
+.cmp > * { height: 36px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); border-bottom: 2px solid var(--ink); font-size: 15px; font-weight: 700; }
+.cmp > :nth-child(-n+4) { height: 34px; background: none; color: var(--ink); }
+.cmp > :nth-child(4n+8) { box-shadow: inset -2px 0 var(--ink); }  /* the yellow's line, down its two sides */
+.cmp > .l { box-shadow: inset 2px 0 var(--ink); justify-items: start; padding-left: 8px; font-size: 13px; font-weight: 600; }

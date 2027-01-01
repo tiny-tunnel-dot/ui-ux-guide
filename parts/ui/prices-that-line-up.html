@@ -1,0 +1,67 @@
+kind: rule
+status: done
+name: Prices that line up
+line: Numbers people compare or add up sit on the right, in digits that are all the same width.
+backing: Guideline
+
+== broken: drawing ==
+<div class="head"><svg class="art" viewBox="0 0 288 64"><use href="#prices-that-line-up-lights"/></svg><b>Garden party</b><span>Your quote for May 16</span></div>
+<div class="tab">
+  <div><div>Patio</div><div>Taco bar</div><div>Ice</div><div>Drinks</div><div class="sum">Total</div></div>
+  <div class="cost spot off"><div>$888.00</div><div>$1,111.00</div><div>$9.50</div><div>$1,740.00</div><div class="sum">$3,748.50</div></div>
+</div>
+<div class="btn">Accept the quote</div>
+
+== broken: says ==
+A quote for a garden party: Patio $888.00, Taco bar $1,111.00, Ice $9.50, Drinks $1,740.00, and a total of $3,748.50. On a yellow column, each price is centered, so both edges are ragged and the decimal points don’t line up.
+
+== broken: caption ==
+The prices are centered, so nothing lines up. And a 1 is thinner than an 8, so $1,111.00 looks no bigger than $888.00.
+
+== followed: drawing ==
+<div class="head"><svg class="art" viewBox="0 0 288 64"><use href="#prices-that-line-up-lights"/></svg><b>Garden party</b><span>Your quote for May 16</span></div>
+<div class="tab">
+  <div><div>Patio</div><div>Taco bar</div><div>Ice</div><div>Drinks</div><div class="sum">Total</div></div>
+  <div class="cost spot"><div>$888.00</div><div>$1,111.00</div><div>$9.50</div><div>$1,740.00</div><div class="sum">$3,748.50</div></div>
+</div>
+<div class="btn">Accept the quote</div>
+
+== followed: says ==
+The same quote with the same prices. On the yellow column they all end at the right edge, and the decimal points make one straight line from top to bottom.
+
+== followed: caption ==
+On the right, in even digits. The points make one straight line, and the bigger price looks bigger.
+
+== why ==
+A column of prices is there to be compared. When the digits don’t line up, a big number can look like a small one: $1,111.00 can come out narrower than $888.00.
+
+== check it ==
+Look down a column of prices. Do the decimal points make one straight line?
+
+== tell your ai ==
+Line up on the right every column of numbers people compare or add up, in digits that are all the same width (tabular figures). Give every price in a column the same number of decimals, so the points line up too.
+
+== source ==
+The UK government’s design system puts numbers you compare on the right. Google’s older design guide asks for even digits in tables. Doing the same for numbers you add up is our own addition, and so is matching the decimals.
+<a href="https://design-system.service.gov.uk/components/table/">Table on design-system.service.gov.uk</a>
+<a href="https://m2.material.io/design/typography/understanding-typography.html">Typography on m2.material.io</a>
+
+== symbols ==
+<g id="prices-that-line-up-lights"><path d="M0 2Q72 52 144 10Q216 52 288 2" fill="none" stroke="var(--pale)" stroke-width="2"/><path stroke="var(--light)" stroke-width="10" d="M27 16v9M72 28v9M117 21v9M171 21v9M216 28v9M261 16v9"/><path stroke="var(--screen)" stroke-width="18" stroke-linecap="round" d="M27 32v.1M72 44v.1M117 37v.1M171 37v.1M216 44v.1M261 32v.1"/></g>
+
+== style ==
+/* Real text: the page's font has uneven digits too */
+.head { flex: none; padding-bottom: 24px; display: grid; align-content: start; background: var(--dark); color: var(--pale); }
+.head b { padding: 0 16px; font-size: 28px; font-weight: 900; line-height: 1.2; }
+.head span { padding: 0 16px; }
+.tab { flex: 1; display: grid; grid-template-columns: 1fr 128px; margin-left: 16px; font-weight: 600; }
+.tab > div { display: grid; grid-template-rows: repeat(5, 1fr); }
+.tab > div > div { display: flex; align-items: center; }
+.tab > div > div + div { border-top: 1px solid var(--ink); }
+.tab .sum { font-weight: 900; }
+.tab > div > .sum { border-top-width: 3px; }
+.cost { font-size: 18px; font-variant-numeric: tabular-nums; outline: 0; box-shadow: inset 2px 0 var(--ink), inset 0 -2px var(--ink); }
+.cost > div { justify-content: flex-end; padding: 0 16px; }
+.off { font-variant-numeric: proportional-nums; }
+.off > div { justify-content: center; }
+.btn { flex: none; margin: 16px; }

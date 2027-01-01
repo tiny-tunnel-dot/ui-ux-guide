@@ -1,0 +1,58 @@
+kind: rule
+status: done
+name: One color, one job
+line: If it’s your button color, you can tap it.
+backing: Guideline
+own colors: a pink for the buttons, because which things are in it is the lesson
+
+== broken: drawing ==
+<div class="top">The Low Dock</div>
+<svg class="art" viewBox="0 0 288 296"><use href="#one-color-one-job-dock"/>
+  <rect class="spot" x="5" y="177" width="10" height="102"/>
+  <g fill="var(--tap)" font-weight="700" font-size="18"><text x="24" y="201" font-size="30" font-weight="900">Oyster night</text><text x="24" y="239">Thursday, 5 to 9 pm</text><text x="24" y="271">$18 a dozen</text></g>
+</svg>
+<div class="btn go">Book a table</div>
+<svg class="art" viewBox="0 0 288 60"><g fill="var(--tap)" font-weight="700"><text x="24" y="35" text-decoration="underline">See the menu</text><text x="264" y="35" text-decoration="underline" text-anchor="end">Get directions</text></g></svg>
+
+== broken: says ==
+The home page of a bar called The Low Dock, with a picture of it at night. The headline, Oyster night, the day and the price are all pink, with a yellow bar beside them. So are the button, Book a table, and two underlined links, See the menu and Get directions.
+
+== broken: caption ==
+Pink is the button color. The three lines beside the yellow bar are pink too, but tapping them does nothing.
+
+== followed: drawing ==
+<div class="top">The Low Dock</div>
+<svg class="art" viewBox="0 0 288 296"><use href="#one-color-one-job-dock"/>
+  <rect class="spot" x="5" y="177" width="10" height="102"/>
+  <g fill="var(--ink)" font-weight="700" font-size="18"><text x="24" y="201" font-size="30" font-weight="900">Oyster night</text><text x="24" y="239">Thursday, 5 to 9 pm</text><text x="24" y="271">$18 a dozen</text></g>
+</svg>
+<div class="btn go">Book a table</div>
+<svg class="art" viewBox="0 0 288 60"><g fill="var(--tap)" font-weight="700"><text x="24" y="35" text-decoration="underline">See the menu</text><text x="264" y="35" text-decoration="underline" text-anchor="end">Get directions</text></g></svg>
+
+== followed: says ==
+The same page. Beside the yellow bar, the headline, the day and the price are now in the dark color of ordinary text. Only the button and the two links are pink.
+
+== followed: caption ==
+The same three lines in the plain text color. Now, if it’s pink, you can tap it.
+
+== why ==
+A headline or a price in your button color looks like one more thing to tap. That’s confusing, and the real button is harder to pick out.
+
+== check it ==
+Tap everything on the screen that’s in your button color. If something does nothing, give it another color.
+
+== tell your ai ==
+Keep one color for the things people can tap: buttons, links and switches. Never use it, or one close to it, on headings, dates, prices or anything else that does nothing when tapped. If a page has light and dark parts, pick one color for each, and underline links.
+
+== source ==
+Apple’s guide for people who make apps says it’s confusing when text you can’t tap has the color of something you can. Picking one color for the light parts and one for the dark is our own advice, and so is underlining links.
+<a href="https://developer.apple.com/design/human-interface-guidelines/color">Color on developer.apple.com</a>
+
+== symbols ==
+<g id="one-color-one-job-dock"><path fill="var(--dark)" d="M0 0h288v160H0z"/><circle fill="var(--light)" cx="236" cy="44" r="24"/><path fill="var(--light)" d="M0 120h288v40H0z"/><path fill="var(--ink)" d="M32 56l16-24h112l16 24zM40 56h128v48H40zM16 104h208v8H16zM32 112h8v36h-8zM80 112h8v36h-8zM128 112h8v36h-8zM176 112h8v36h-8zM205 76h4v28h-4z"/><path fill="var(--screen)" d="M52 66h32v22H52zM92 66h32v22H92zM136 66h20v38h-20zM208 126h56v4h-56zM222 136h40v4h-40zM214 146h24v4h-24z"/><path fill="var(--ink)" d="M67 66h2v22h-2zM107 66h2v22h-2z"/><circle fill="var(--screen)" cx="207" cy="74" r="7"/></g>
+
+== style ==
+--h: 464px;
+--tap: #b0125b;
+.top { padding: 0 24px; }
+.go { margin: 0 24px; background: var(--tap); }

@@ -1,0 +1,63 @@
+kind: rule
+status: done
+name: Text big enough to read
+line: Body text: at least <b>16px</b>.
+number: 16|px
+backing: Guideline
+small text: too small to read is the lesson
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#text-big-enough-to-read-glass"/></svg>
+<div class="name">Tonight’s drinks</div>
+<div class="menu spot tiny">
+  <div><span>Pale ale</span><span>$7</span></div>
+  <div><span>Porch Punch</span><span>$11</span></div>
+  <div><span>Dry cider</span><span>$8</span></div>
+  <div><span>House red</span><span>$10</span></div>
+</div>
+
+== broken: says ==
+A phone showing a drinks menu called Tonight’s drinks. The four drinks and their prices, from Pale ale at $7 to House red at $10, sit on a yellow block, in tiny 11px text with lots of empty space around it.
+
+== broken: caption ==
+Everything’s there, but you have to squint.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#text-big-enough-to-read-glass"/></svg>
+<div class="name">Tonight’s drinks</div>
+<div class="menu spot">
+  <div><span>Pale ale</span><span>$7</span></div>
+  <div><span>Porch Punch</span><span>$11</span></div>
+  <div><span>Dry cider</span><span>$8</span></div>
+  <div><span>House red</span><span>$10</span></div>
+</div>
+
+== followed: says ==
+The same phone and the same menu, with everything in the same place. On the yellow block, the drinks and prices are in 16px text.
+
+== followed: caption ==
+The same menu at 16px. You can read it at arm’s length.
+
+== why ==
+Small text is hard to read at arm’s length, above all in a dim bar.
+
+== check it ==
+Hold your phone at arm’s length. If you have to bring it closer to read a sentence, the text is too small.
+
+== tell your ai ==
+Set body text to at least 16px. Go smaller only for things like captions and labels, and never under 12px.
+
+== source ==
+The US government’s design system asks for 16px or more for most text. The 12 is our own line.
+<a href="https://designsystem.digital.gov/components/typography/">Typography on designsystem.digital.gov</a>
+
+== symbols ==
+<g id="text-big-enough-to-read-glass"><path fill="var(--dark)" d="M0 0h288v176H0z"/><path fill="var(--light)" d="M0 0h144v176H0z"/><path fill="var(--screen)" d="M60 28h168l-84 86z"/><path fill="var(--light)" d="M80 48h128l-64 66z"/><path fill="var(--screen)" d="M140 108h8v54h-8zM102 160h84v7h-84z"/><path fill="var(--ink)" d="M202 4l6 4-62 88-5-4z"/><path fill="var(--ink)" d="M170 32l22 15-14 20-22-15z"/></g>
+
+== style ==
+/* The yellow runs to the frame, so it only needs a line of its own along the top */
+.name { flex: none; padding: 16px; font-weight: 900; font-size: 24px; line-height: 1; }
+.menu { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); padding: 0 16px; font-variant-numeric: tabular-nums; outline: 0; box-shadow: inset 0 2px var(--ink); }
+.menu div { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.menu div + div { border-top: 1px solid var(--ink); }
+.tiny { font-size: 11px; }

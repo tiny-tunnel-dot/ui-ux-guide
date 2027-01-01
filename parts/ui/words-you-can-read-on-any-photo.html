@@ -1,0 +1,55 @@
+kind: rule
+status: done
+name: Words you can read on any photo
+line: Behind white text, a black layer at <b>54%</b> passes on any photo.
+number: 54|%
+backing: Standard
+own colors: a see-through black, because the layer over the photo is the lesson
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 296"><use href="#words-you-can-read-on-any-photo-stage"/>
+  <g fill="var(--screen)" font-size="48" font-weight="900"><text x="14" y="117">Gravel</text><text x="14" y="164">Canary</text></g>
+  <path style="fill:none;stroke:var(--ink);stroke-width:8" d="M8 70h272v110H8z"/><path style="fill:none;stroke:var(--yellow);stroke-width:4" d="M8 70h272v110H8z"/>
+</svg>
+<div class="pad"><div><b>Saturday, 9 pm</b><br>The Tin Mitten, doors at 8</div><div class="btn">Get tickets</div></div>
+
+== broken: says ==
+A band’s page. Its name, Gravel Canary, is in big light letters inside a yellow frame, across a photo of three people playing on a stage. A bright beam from a stage light runs behind the name, and the letters on the beam have almost disappeared.
+
+== broken: caption ==
+In the yellow frame, the band’s name fades out where the stage light is behind it.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 296"><use href="#words-you-can-read-on-any-photo-stage"/><path fill="rgb(0 0 0/.54)" d="M0 0h288v296H0z"/>
+  <g fill="var(--screen)" font-size="48" font-weight="900"><text x="14" y="117">Gravel</text><text x="14" y="164">Canary</text></g>
+  <path style="fill:none;stroke:var(--ink);stroke-width:8" d="M8 70h272v110H8z"/><path style="fill:none;stroke:var(--yellow);stroke-width:4" d="M8 70h272v110H8z"/>
+</svg>
+<div class="pad"><div><b>Saturday, 9 pm</b><br>The Tin Mitten, doors at 8</div><div class="btn">Get tickets</div></div>
+
+== followed: says ==
+The same page and the same photo, darker all over. In the yellow frame, every letter of Gravel Canary is easy to read, on the beam and off it.
+
+== followed: caption ==
+The same photo under a black layer at 54%. Every letter shows.
+
+== why ==
+A photo has bright spots and dark ones, so words that read fine on one part vanish on another. The next photo you put up will have its bright spots somewhere else.
+
+== check it ==
+Put the brightest photo you have behind the words, then take two steps back. If any letter fades into it, make the photo darker.
+
+== tell your ai ==
+Make light words on a photo, even big ones, reach at least 4.5 to 1 against its brightest spot. To pass on any photo, use pure white text and put a black layer at 54% or more between the photo and the words.
+
+== source ==
+The 4.5 to 1 is in WCAG, the standard for making websites work for everyone, at level AA. It lets big words go down to 3 to 1, so asking 4.5 of those is ours. The 54% is our own math: pure white words on a pure white photo under that layer come out at 4.6 to 1. The second page shows ways to do it.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contrast on w3.org</a>
+<a href="https://www.nngroup.com/articles/text-over-images/">Text over images on nngroup.com</a>
+
+== symbols ==
+<g id="words-you-can-read-on-any-photo-stage"><path fill="var(--ink)" d="M0 0h288v296H0z"/><path fill="var(--dark)" d="M0 24h288v248H0z"/><path fill="var(--beam)" d="M160 36l32 12-12 240H52z"/><path fill="var(--ink)" d="M0 16h288v8H0zM180 24h8v12h-8zM162 28l40 15-9 22-40-15zM40 24h8v10h-8zM32 34h24v20H32zM0 272h288v24H0z"/><g fill="var(--ink)"><circle cx="132" cy="205" r="12"/><path d="M118 220h28l6 34-4 34h-10l-6-26-6 26h-10l-4-34zM144 222l18-14 4 6-18 20zM164 200h4v88h-4z"/><circle cx="168" cy="200" r="5"/><circle cx="60" cy="211" r="12"/><path d="M46 226h28l4 30-4 32H64l-4-24-4 24H46l-4-32zM36 262l14-14 22 2 34-24 3 5-32 26-10 16-24 4z"/><circle cx="222" cy="219" r="12"/><path d="M208 234h28v30h-28zM188 226h26v4h-26zM200 228h3v60h-3zM242 220h26v4h-26zM254 222h3v66h-3z"/></g><circle fill="var(--light)" cx="226" cy="266" r="22"/><circle fill="var(--ink)" cx="226" cy="266" r="17"/></g>
+
+== style ==
+--h: 434px;
+--beam: color-mix(in srgb, var(--light), var(--screen));  /* the brightest thing in the photo */
+b { font-weight: 800; }

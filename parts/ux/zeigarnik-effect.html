@@ -1,0 +1,58 @@
+kind: law
+name: Zeigarnik Effect
+line: Unfinished things stay on people’s minds.
+
+== broken: drawing ==
+<div class="meter"><span>An hour ago</span>
+  <div class="scr" style="--h:78px"><div class="holes"><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><b>4</b><b>3</b><b>5</b><b>4</b><b>5</b><b></b><b></b><b></b><b></b></div></div>
+  <span style="padding-top:8px">Now</span>
+<div class="scr" style="--h:240px">
+  <div class="ab">Home</div>
+  <div class="bd" style="gap:10px;padding-top:14px">
+    <span class="h" style="font-size:22px">Hi, Dana</span>
+    <span class="miss" style="height:56px"></span>
+    <div class="two"><span class="tl" style="height:70px;font-size:15px;font-weight:700;justify-content:end;padding:10px"><svg class="i" style="margin-bottom:auto"><use href="#pen"/></svg>New round</span><span class="tl" style="height:70px;font-size:15px;font-weight:700;justify-content:end;padding:10px"><svg class="i" style="margin-bottom:auto"><use href="#cal"/></svg>Tee times</span></div>
+  </div>
+</div>
+</div>
+
+== broken: caption ==
+You stopped after 14 holes. Home says nothing.
+
+== followed: drawing ==
+<div class="meter"><span>An hour ago</span>
+  <div class="scr" style="--h:78px"><div class="holes"><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><b>4</b><b>3</b><b>5</b><b>4</b><b>5</b><b></b><b></b><b></b><b></b></div></div>
+  <span style="padding-top:8px">Now</span>
+<div class="scr" style="--h:240px">
+  <div class="ab">Home</div>
+  <div class="bd" style="gap:10px;padding-top:14px">
+    <span class="h" style="font-size:22px">Hi, Dana</span>
+    <span class="y li" style="height:56px;border:2px solid var(--ink);border-radius:8px;padding:0 8px 0 11px"><b style="flex:1;font-size:14px;line-height:1.2">Paused at hole 15</b><span style="font-size:13px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Discard</span><span class="btn sm">Pick up</span></span>
+    <div class="two"><span class="tl" style="height:70px;font-size:15px;font-weight:700;justify-content:end;padding:10px"><svg class="i" style="margin-bottom:auto"><use href="#pen"/></svg>New round</span><span class="tl" style="height:70px;font-size:15px;font-weight:700;justify-content:end;padding:10px"><svg class="i" style="margin-bottom:auto"><use href="#cal"/></svg>Tee times</span></div>
+  </div>
+</div>
+</div>
+
+== followed: caption ==
+You stopped after 14 holes. Home remembers.
+
+== when it matters ==
+People get interrupted, which is most of the time.
+
+== broken when ==
+Half-done work vanishes, or it’s saved somewhere nobody would think to look.
+
+== do this ==
+Save it, show it first thing next time, and drop people back at the exact spot. Let them throw it away too. Don’t nag.
+
+== in short ==
+When people leave something half done, save it, show it first thing next time, and drop them back at the exact spot. Let them throw it away too. Don’t nag.
+
+== source ==
+Bluma Zeigarnik, a Soviet psychologist, found it in the 1920s by comparing memory for finished and unfinished tasks. <a href="https://lawsofux.com/zeigarnik-effect/">Zeigarnik Effect on lawsofux.com</a>
+
+== style ==
+.holes { display: grid; grid-template-columns: repeat(9, 1fr); text-align: center; font-size: 12px; line-height: 17px; font-weight: 600; padding: 9px 12px 0; }
+.holes span { color: var(--mute); }
+.holes b { height: 34px; display: grid; place-items: center; border: solid var(--edge); border-width: 1.5px 1.5px 1.5px 0; font-size: 17px; }
+.holes span + b { border-left-width: 1.5px; }

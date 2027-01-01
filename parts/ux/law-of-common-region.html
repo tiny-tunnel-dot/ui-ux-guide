@@ -1,0 +1,44 @@
+kind: law
+name: Law of Common Region
+line: A box around a few things turns them into one group.
+
+== broken: drawing ==
+<div class="scr" style="--h:290px">
+  <div class="ab">Saturday tee sheet <span>Two groups</span></div>
+  <div class="miss lump"><div></div></div>
+  <div class="names"><span>Dana Reyes</span><span>Marcus Lee</span><span>Priya Shah</span><span>Tom Okafor</span><span>Ellen Voss</span><span>Ben Carter</span><span>Ruth Kim</span><span>Sam Doyle</span></div>
+</div>
+
+== broken: caption ==
+Two groups, one lump. Who’s playing with whom?
+
+== followed: drawing ==
+<div class="scr" style="--h:290px">
+  <div class="ab">Saturday tee sheet <span>Two groups</span></div>
+  <div class="reg" style="top:58px"></div>
+  <div class="reg" style="top:162px"></div>
+  <div class="names"><span>Dana Reyes</span><span>Marcus Lee</span><span>Priya Shah</span><span>Tom Okafor</span><span>Ellen Voss</span><span>Ben Carter</span><span>Ruth Kim</span><span>Sam Doyle</span></div>
+</div>
+
+== followed: caption ==
+Same names, same spots. Two boxes settle it.
+
+== when it matters ==
+Spacing alone isn’t enough, because the screen is busy or the groups sit close together.
+
+== broken when ==
+Related things float loose on the page, or everything has a box, so the boxes no longer say anything.
+
+== do this ==
+Put one outline or one patch of background around the things that belong together. Save it for groups that matter.
+
+== source ==
+Stephen Palmer, a vision scientist, added this one to the older grouping rules in 1992. <a href="https://lawsofux.com/law-of-common-region/">Law of Common Region on lawsofux.com</a>
+
+== style ==
+.names { position: absolute; inset: 54px 12px auto; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 52px; place-items: center start; padding-left: 18px; font-size: 15px; font-weight: 600; }
+.names span { padding: 3px 6px; }
+.reg { position: absolute; left: 12px; right: 12px; height: 96px; border: 2px solid var(--ink); border-radius: 9px; box-shadow: inset 0 0 0 5px var(--yellow), inset 0 0 0 7px var(--ink); }
+/* Hollow, and one frame for both groups: two dashed ones would sort the names, which is the lesson. */
+.lump { position: absolute; inset: 58px 12px auto; height: 200px; border-radius: 9px; padding: 5px; }
+.lump div { height: 100%; background: var(--screen); border: 2px dashed var(--ink); border-radius: 2px; }

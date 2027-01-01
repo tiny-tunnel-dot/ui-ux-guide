@@ -1,0 +1,63 @@
+kind: rule
+status: done
+name: Everything lines up with something
+line: Count the left edges: fewer is better.
+backing: Guideline
+
+== broken: drawing ==
+<div class="paper">
+  <div class="name" style="--x:56px"><i class="bar"></i>Golf lesson<svg viewBox="0 0 40 48"><use href="#everything-lines-up-with-something-flag"/></svg></div>
+  <div class="who" style="--x:24px"><i class="bar"></i>Coach<br>Day<br>Time<span><i class="bar side"></i>June Alder<br>Saturday<br>9:00</span></div>
+  <div class="paid" style="--x:40px"><i class="bar"></i><p>One hour<span>$60</span></p><p>Bucket of balls<span>$8</span></p><p>Club rental<span>$12</span></p></div>
+  <div class="total" style="--x:72px"><i class="bar"></i>Total<span>$80</span></div>
+</div>
+
+== broken: says ==
+A paper receipt for a golf lesson, with a yellow bar down the left edge of each block of text. The bars are in five different places: the title, the labels, the details beside them, the things paid for and the total each start somewhere else.
+
+== broken: caption ==
+Follow the yellow bars down. Five left edges, where two would do.
+
+== followed: drawing ==
+<div class="paper">
+  <div class="name"><i class="bar"></i>Golf lesson<svg viewBox="0 0 40 48"><use href="#everything-lines-up-with-something-flag"/></svg></div>
+  <div class="who"><i class="bar"></i>Coach<br>Day<br>Time<span><i class="bar side"></i>June Alder<br>Saturday<br>9:00</span></div>
+  <div class="paid"><i class="bar"></i><p>One hour<span>$60</span></p><p>Bucket of balls<span>$8</span></p><p>Club rental<span>$12</span></p></div>
+  <div class="total"><i class="bar"></i>Total<span>$80</span></div>
+</div>
+
+== followed: says ==
+The same receipt with the same words. The yellow bars are now in two places: one straight line down the left for the title, the labels, the things paid for and the total, and one for the coach, day and time.
+
+== followed: caption ==
+Two left edges: one for the whole receipt, one for the details beside the labels.
+
+== why ==
+When things line up, a screen looks tidy and your eye can keep its place. When each one starts somewhere new, there’s no edge to follow.
+
+== check it ==
+Slide the straight edge of a piece of paper across the screen from left to right. Count each place where words start. Anything lined up on the right, such as a price or a time across from its label, doesn’t count. Every extra place needs a reason.
+
+== tell your ai ==
+Line up the left edge of everything on the screen with something else, apart from columns of numbers people compare, and short details across from their labels, such as “Time” and “8:20 AM”. Those line up on the right. Use as few left edges as you can. Indent something only to show that it belongs to the thing above it.
+
+== source ==
+Apple says lining things up makes a screen easier to scan, and that people take an indented thing as belonging to the one above it. Counting the edges is our own test, and so is letting numbers and short details line up on the right.
+<a href="https://developer.apple.com/design/human-interface-guidelines/layout">Layout on developer.apple.com</a>
+
+== symbols ==
+<g id="everything-lines-up-with-something-flag"><path fill="var(--dark)" d="M10 2l28 10-28 10z"/><path fill="var(--ink)" d="M8 0h4v42H8z"/><ellipse cx="20" cy="43" rx="19" ry="5" fill="var(--light)"/><path fill="var(--ink)" d="M8 36h4v8H8z"/></g>
+
+== style ==
+/* Where text starts is the lesson, so the yellow is a bar just left of it */
+& { background: var(--dark); }
+.paper { --x: 24px; position: relative; display: grid; align-content: start; gap: 32px; padding-top: 32px; line-height: 32px; height: 440px; background: var(--screen); }
+.paper::after { content: ""; position: absolute; inset: 100% 0 auto; height: 16px; background: conic-gradient(from 135deg at top, var(--screen), var(--dark) 1deg 89deg, var(--screen) 90deg) 0 0 / 32px 16px; }
+.paper > div { position: relative; padding: 0 16px 0 var(--x); }
+.bar { position: absolute; left: calc(var(--x) - 16px); top: 0; bottom: 0; width: 8px; background: var(--yellow); border: 1.5px solid var(--ink); }
+.paper .name { height: 32px; display: flex; align-items: center; font-weight: 900; font-size: 24px; }
+.name svg { width: 40px; height: 48px; margin-left: auto; }
+.who > span { position: absolute; left: 120px; top: 0; bottom: 0; font-weight: 700; }
+.side { left: -16px; }
+.paid p, .total { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.total { font-weight: 900; font-size: 20px; }

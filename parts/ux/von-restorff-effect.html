@@ -1,0 +1,51 @@
+kind: law
+name: Von Restorff Effect
+line: The odd one out is the one people remember.
+
+== broken: drawing ==
+<div class="scr loud" style="--h:270px">
+  <div class="ab">Leaderboard <span>Round 3</span></div>
+  <div class="lb"><span>1</span><span>Reyes</span><span class="bdg">Leader!</span><span>&minus;6</span></div>
+  <div class="lb"><span>2</span><span>Okafor</span><span class="bdg r">Hot</span><span>&minus;4</span></div>
+  <div class="lb"><span>3</span><span>Shah</span><span class="bdg">Rising</span><span>&minus;3</span></div>
+  <div class="lb"><span>4</span><span>You</span><span class="bdg r">New</span><span>&minus;2</span></div>
+  <div class="lb"><span>5</span><span>Voss</span><span class="bdg">Star</span><span>&minus;1</span></div>
+  <div class="lb"><span>6</span><span>Carter</span><span class="bdg r">Wow</span><span>E</span></div>
+</div>
+
+== broken: caption ==
+Every row shouts, so none of them is heard. Find yours.
+
+== followed: drawing ==
+<div class="scr" style="--h:270px">
+  <div class="ab">Leaderboard <span>Round 3</span></div>
+  <div class="lb"><span>1</span><span>Reyes</span><span></span><span>&minus;6</span></div>
+  <div class="lb"><span>2</span><span>Okafor</span><span></span><span>&minus;4</span></div>
+  <div class="lb"><span>3</span><span>Shah</span><span></span><span>&minus;3</span></div>
+  <div class="lb on"><span>4</span><span>You</span><span></span><span>&minus;2</span></div>
+  <div class="lb"><span>5</span><span>Voss</span><span></span><span>&minus;1</span></div>
+  <div class="lb"><span>6</span><span>Carter</span><span></span><span>E</span></div>
+</div>
+
+== followed: caption ==
+One row is different, and it’s the one you want.
+
+== when it matters ==
+One thing on the screen matters more than the rest: the main button, a warning, your own name in a list.
+
+== broken when ==
+Several things all fight to stand out, so nothing does.
+
+== do this ==
+Choose the one thing. Make it different, and keep everything around it calm. Don’t rely on color alone, since some people won’t see it.
+
+== in short ==
+Choose the one thing on the screen that matters most, such as the main button or a warning. Make it different, and keep everything around it calm. Don’t rely on color alone, since some people won’t see it.
+
+== source ==
+Named for Hedwig von Restorff, a German psychiatrist, and her 1933 memory study. <a href="https://lawsofux.com/von-restorff-effect/">Von Restorff Effect on lawsofux.com</a>
+
+== style ==
+.lb.on { background: var(--yellow); color: var(--ink); border-block: 2px solid var(--ink); margin-top: -1.5px; font-weight: 800; }
+.loud .lb { background: var(--yellow); color: var(--ink); font-weight: 900; border-bottom: 2px solid var(--ink); text-transform: uppercase; }
+.bdg.r { border-radius: 99px; background: var(--screen); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }

@@ -1,0 +1,57 @@
+kind: rule
+status: done
+name: Lines that aren’t too wide
+line: About <b>66</b> characters across, never past 80.
+number: 66
+backing: Guideline
+
+== broken: drawing ==
+<div class="tabs"><i></i><i></i><i></i></div>
+<svg class="art" viewBox="0 0 288 96"><use href="#lines-that-arent-too-wide-course"/></svg>
+<div class="name">The story of our course</div>
+<div class="count spot" style="width:256px">128 characters</div>
+<svg class="text" viewBox="0 0 288 153" fill="none" stroke="var(--ink)" stroke-width="2.5"><path stroke-dasharray="11 2 5 2 15 2 8 2" d="M16 3h256M16 33h256M16 63h256M16 93h256M16 123h256"/><path stroke-dasharray="7 2 13 2 4 2 17 2 9 2" d="M16 9h252M16 39h249M16 69h254M16 99h249M16 129h247"/><path stroke-dasharray="16 2 6 2 10 2 3 2" d="M16 15h247M16 45h254M16 75h256M16 105h254M16 135h256"/><path stroke-dasharray="4 2 9 2 14 2 7 2 12 2" d="M16 21h120M16 51h196M16 81h84M16 111h152M16 141h108"/></svg>
+
+== broken: says ==
+A wide web page on a computer, seen from further back: a picture of a golf hole from above, the headline The story of our course, then five paragraphs drawn as thin lines. The lines run right across the page. A yellow bar as long as a line says 128 characters.
+
+== broken: caption ==
+A wide page, seen from further back. The yellow bar is one line of the story: right across the page, 128 characters.
+
+== followed: drawing ==
+<div class="tabs"><i></i><i></i><i></i></div>
+<svg class="art" viewBox="0 0 288 96"><use href="#lines-that-arent-too-wide-course"/></svg>
+<div class="name">The story of our course</div>
+<div class="count spot" style="width:132px">66 characters</div>
+<svg class="text" viewBox="0 0 288 243" fill="none" stroke="var(--ink)" stroke-width="2.5"><path stroke-dasharray="11 2 5 2 15 2 8 2" d="M16 3h132M16 27h128M16 57h130M16 81h123M16 111h130M16 135h64M16 165h128M16 195h132M16 219h128"/><path stroke-dasharray="7 2 13 2 4 2 17 2 9 2" d="M16 9h132M16 33h130M16 63h132M16 87h118M16 117h132M16 147h132M16 171h128M16 201h130M16 225h132"/><path stroke-dasharray="16 2 6 2 10 2 3 2" d="M16 15h130M16 39h100M16 69h130M16 99h132M16 123h132M16 153h130M16 177h130M16 207h130M16 231h88"/><path stroke-dasharray="4 2 9 2 14 2 7 2 12 2" d="M16 21h125M16 51h132M16 75h123M16 105h130M16 129h130M16 159h130M16 183h123M16 213h125"/></svg>
+
+== followed: says ==
+The same page with the same picture, headline and five paragraphs. The lines now stop about halfway across, so there are more of them. The yellow bar is as long as a line and says 66 characters.
+
+== followed: caption ==
+The same story at 66 characters a line. The empty space beside it is fine.
+
+== why ==
+At the end of a long line, your eye has to travel all the way back to find the next one. Some people with poor sight or a reading disability lose their place.
+
+== check it ==
+Open the page on a computer, with the window as wide as it goes. Count the letters and spaces in one full line of a paragraph. Past 80, it’s too wide.
+
+== tell your ai ==
+Keep paragraphs to about 66 characters a line, spaces included, and never past 80, however wide the window gets.
+
+== source ==
+The US government’s design system says 45 to 90 characters for most text, and calls 66 a good target for long reads. The 80 is from WCAG, the standard for making websites work for everyone, at its strictest level, AAA.
+<a href="https://designsystem.digital.gov/components/typography/">Typography on designsystem.digital.gov</a>
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html">Visual presentation on w3.org</a>
+
+== symbols ==
+<g id="lines-that-arent-too-wide-course"><path fill="var(--dark)" d="M0 0h288v96H0z"/><path fill="none" stroke="var(--edge)" stroke-width="40" stroke-linecap="round" d="M32 66q52-60 112-22t106 4"/><path fill="none" stroke="var(--light)" stroke-width="22" stroke-linecap="round" d="M32 66q52-60 112-22t106 4"/><ellipse fill="var(--screen)" cx="246" cy="48" rx="28" ry="24"/><path fill="var(--ink)" d="M242 32h3v28h-3zM245 32l17 6-17 6z"/><path fill="var(--screen)" d="M92 66q16-9 28 1t-2 15-24-2-2-14zM196 12q13-6 20 1t-8 12-12-13z"/><path fill="var(--line)" d="M146 82q24-16 50-6t30 20h-86q-2-8 6-14z"/></g>
+
+== style ==
+--h: 456px;
+.tabs { flex: none; display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 16px; background: var(--ink); }
+.tabs i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.name { flex: none; padding: 16px 16px 8px; font-weight: 900; font-size: 20px; line-height: 1.1; }
+.count { flex: none; display: grid; place-items: center; height: 24px; margin: 0 16px 8px; font-size: 14px; font-weight: 700; }
+.text { flex: none; width: 288px; }

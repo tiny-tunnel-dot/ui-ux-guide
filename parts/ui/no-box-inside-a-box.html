@@ -1,0 +1,65 @@
+kind: rule
+status: done
+name: No box inside a box
+line: Take the frame away: if nothing gets harder to read, it didn’t need one.
+backing: Rule of thumb
+
+== broken: drawing ==
+<div class="top">From the club</div>
+<div class="news">
+  <i class="box"></i><i class="box f2"></i><i class="box f3"></i>
+  <svg viewBox="0 0 176 72"><use href="#no-box-inside-a-box-green"/></svg>
+  <b>Closed Tuesday morning</b>
+  <p>We’re fixing the drains on the back nine. Play starts again at noon.</p>
+</div>
+<div class="yours"><span>Your round</span><b>Tuesday, 1:20</b></div>
+
+== broken: says ==
+A message from the golf club: closed Tuesday morning while the drains are fixed, with a picture of a flag in a puddle. It sits inside three yellow frames, one inside the other. Under them is your own round.
+
+== broken: caption ==
+Three frames round one message. The two inner ones hold nothing the outer one doesn’t.
+
+== followed: drawing ==
+<div class="top">From the club</div>
+<div class="news">
+  <i class="box"></i>
+  <svg viewBox="0 0 176 72"><use href="#no-box-inside-a-box-green"/></svg>
+  <b>Closed Tuesday morning</b>
+  <p>We’re fixing the drains on the back nine. Play starts again at noon.</p>
+</div>
+<div class="yours"><span>Your round</span><b>Tuesday, 1:20</b></div>
+
+== followed: says ==
+The same message, with the same words in the same place. Only the outer yellow frame is left, with clear space inside it. Your own round is still under it.
+
+== followed: caption ==
+One frame, and it has a job: it keeps the club’s news apart from your own round.
+
+== why ==
+One frame sets a message apart. More frames inside it only add lines and take room from the words.
+
+== check it ==
+Cover one frame’s edges with strips of paper. If the screen is just as easy to follow, that frame can go.
+
+== tell your ai ==
+Take away any card or frame that only holds words and pictures if it’s inside another one, or if the screen reads just as well without it. Use space instead. Keep buttons, boxes people type in and parts that scroll.
+
+== source ==
+This is OpenAI’s advice for getting better screens out of its AI: start with no cards, and drop one if nothing is lost without its border. “No box inside a box” is our own short way to say it.
+<a href="https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4">Designing frontends on developers.openai.com</a>
+
+== symbols ==
+<g id="no-box-inside-a-box-green"><path fill="var(--light)" d="M0 0h176v72H0z"/><path fill="var(--dark)" d="M0 50q44-20 88-8t88-6v36H0z"/><path fill="var(--ink)" d="M84 6h4v48h-4z"/><path fill="var(--dark)" d="M88 6l34 11-34 11z"/><ellipse cx="86" cy="56" rx="46" ry="7" fill="var(--screen)"/><path fill="none" stroke="var(--ink)" stroke-width="3" d="M24 8l-5 14M44 16l-5 14M62 4l-5 14M144 8l-5 14M160 20l-5 14"/></g>
+
+== style ==
+/* The frames are the lesson, so they're the yellow: a line of it with ink on both sides */
+--h: 520px;  /* one more line of the message still fits inside the inner frame */
+.news { position: relative; flex: 1; padding: 56px 56px 0; }
+.box { position: absolute; inset: 8px; border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 6px var(--ink); }
+.f2 { inset: 24px; }
+.f3 { inset: 40px; }
+.news svg { display: block; width: 176px; height: 72px; }
+.news b { display: block; margin: 16px 0 8px; font-weight: 900; font-size: 24px; line-height: 1.1; }
+.news p { line-height: 1.5; }
+.yours { flex: none; height: 80px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }

@@ -1,0 +1,72 @@
+kind: rule
+status: done
+name: Gaps from one short list
+line: <b>8</b>, 16, 24, 32, and nothing in between.
+number: 8
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="36 -8 216 232"><use href="#gaps-from-one-short-list-pretzel"/></svg>
+<div class="page">
+  <i class="gap" style="height:13px"><b></b>13</i>
+  <div class="name">Soft pretzel</div>
+  <i class="gap" style="height:22px"><b></b>22</i>
+  <div class="about">Warm, chewy and salted.</div>
+  <i class="gap" style="height:9px"><b></b>9</i>
+  <div class="dips"><span>Mustard</span><span>Cheese</span></div>
+  <i class="gap" style="height:17px"><b></b>17</i>
+  <div class="btn">Add for $6</div>
+</div>
+
+== broken: says ==
+A snack’s own page: a picture of a soft pretzel, its name, a line about it, two dips and a button. A yellow bar fills each gap, with its size beside it. From the top they’re 13, 22, 9 and 17.
+
+== broken: caption ==
+13, 22, 9, 17. Four gaps, four sizes, and no reason for any of them.
+
+== followed: drawing ==
+<svg class="art" viewBox="36 -8 216 232"><use href="#gaps-from-one-short-list-pretzel"/></svg>
+<div class="page">
+  <i class="gap" style="height:16px"><b></b>16</i>
+  <div class="name">Soft pretzel</div>
+  <i class="gap" style="height:8px"><b></b>8</i>
+  <div class="about">Warm, chewy and salted.</div>
+  <i class="gap" style="height:16px"><b></b>16</i>
+  <div class="dips"><span>Mustard</span><span>Cheese</span></div>
+  <i class="gap" style="height:16px"><b></b>16</i>
+  <div class="btn">Add for $6</div>
+</div>
+
+== followed: says ==
+The same page. The yellow bars now come in two sizes: 16, 8, 16 and 16. The name and the line about it sit close together.
+
+== followed: caption ==
+16, 8, 16, 16. Small where two things belong together, bigger where they don’t.
+
+== why ==
+When every gap is a different size, nothing on the screen matches. A short list keeps the spacing the same from page to page.
+
+== check it ==
+On a screenshot, lay the edge of a piece of paper beside two gaps that should match, and mark the first one on it. Does the second one fit the mark?
+
+== tell your ai ==
+Take the gaps on a screen from one short list: 8, 16, 24 or 32px, and nothing in between. Go bigger only around main sections and at the sides of the page: 48, 64, 96 or 128px. Use the same size for the same job on every page.
+
+== source ==
+Google lays out Android apps on a grid of 8, with 4 for small things such as icons. It writes “dp”, its word for a pixel that’s the same size on any screen. The list is ours, and so are the bigger sizes and where they go. Having a list matters more than the 8.
+<a href="https://developer.android.com/design/ui/mobile/guides/layout-and-content/grids-and-units">Grids and units on developer.android.com</a>
+
+== symbols ==
+<g id="gaps-from-one-short-list-pretzel"><path fill="var(--dark)" d="M36-8h216v232H36z"/><circle cx="144" cy="108" r="92" fill="var(--screen)"/><g fill="none" stroke-linecap="round"><path stroke="var(--ink)" stroke-width="30" d="M173 150C164 134 156 122 144 110 104 62 76 58 72 96c-4 40 34 72 72 72s76-32 72-72c-4-38-32-34-72 14-12 12-20 24-29 40"/><path stroke="var(--light)" stroke-width="23" d="M173 150C164 134 156 122 144 110 104 62 76 58 72 96c-4 40 34 72 72 72s76-32 72-72"/><path stroke="var(--ink)" stroke-width="30" stroke-linecap="butt" d="M160 93C154 99 149 105 144 110c-6 6-11 13-16 20"/><path stroke="var(--light)" stroke-width="23" d="M216 96c-4-38-32-34-72 14-12 12-20 24-29 40"/><path stroke="var(--ink)" stroke-width="5" d="M76 82l1-1M72 108l1 1M88 140l1 1M118 164l1 0M168 164l1 0M196 144l1-1M216 112l0-1M208 78l-1-1M182 78l-1 1M104 74l1 1M150 102l-1 1M130 126l-1 1"/></g></g>
+
+== style ==
+/* The gaps are the lesson, so a bar fills each one, with its size beside it */
+.art { width: 216px; margin: 16px 0 0 16px; }
+.page { padding-left: 16px; }
+.page > div { width: 216px; }
+.gap { display: flex; align-items: center; gap: 8px; font: 700 14px/1 var(--text); }
+.gap > * { width: 216px; height: 100%; background: var(--yellow); border: 1.5px solid var(--ink); }
+.name { font-weight: 900; font-size: 24px; line-height: 28px; }
+.about { line-height: 24px; }
+.dips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dips span { display: grid; place-items: center; height: 44px; border: 2px solid var(--edge); font-weight: 600; }

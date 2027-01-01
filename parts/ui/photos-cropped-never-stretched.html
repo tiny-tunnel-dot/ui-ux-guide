@@ -1,0 +1,58 @@
+kind: rule
+status: done
+name: Photos cropped, never stretched
+line: Google’s page checker fails a photo that’s <b>2px</b> or more out of shape.
+number: 2|px
+backing: Guideline
+
+== broken: drawing ==
+<div class="top">Pizza of the week</div>
+<div class="pic band"><svg class="art" viewBox="0 0 256 256" preserveAspectRatio="none"><use href="#photos-cropped-never-stretched-pizza"/></svg></div>
+<div class="name"><b>The Night Shift</b><b>$21</b></div>
+<div class="about">Pepperoni, basil and hot honey. Feeds three.</div>
+<div class="btn">Add to order</div>
+
+== broken: says ==
+A page called Pizza of the week, for The Night Shift at $21. The photo, in a yellow frame, has been squashed into a wide space, so the round pizza is a flat oval, and so is every slice of pepperoni on it.
+
+== broken: caption ==
+A square photo, squashed to fit a wide space. The pizza is an oval, and so is the pepperoni.
+
+== followed: drawing ==
+<div class="top">Pizza of the week</div>
+<div class="pic band"><svg class="art" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid slice"><use href="#photos-cropped-never-stretched-pizza"/></svg></div>
+<div class="name"><b>The Night Shift</b><b>$21</b></div>
+<div class="about">Pepperoni, basil and hot honey. Feeds three.</div>
+<div class="btn">Add to order</div>
+
+== followed: says ==
+The same page, with the same photo in the same yellow frame. This time its top and bottom are cut off to fit, and the pizza and the pepperoni are round.
+
+== followed: caption ==
+The same photo in the same space, with the top and bottom trimmed off. The pizza is round again.
+
+== why ==
+Squash a photo and everything in it changes shape: plates go oval and faces go wide. Google says that can make a page unpleasant to use.
+
+== check it ==
+Find something in the photo that you know is round: a plate, a glass from above, a wheel. Is it still round? If nothing is, look at a face.
+
+== tell your ai ==
+Crop photos to fit their space, never stretch or squash them. Keep the main thing in view. If a photo is 2px or more off its true shape on the screen, fix it.
+
+== source ==
+Google’s page about its checker, Lighthouse, says it flags a photo that’s more than a few pixels out. The exact 2 is in the checker’s own code. Cropping as the way to fix it is our advice.
+<a href="https://developer.chrome.com/docs/lighthouse/best-practices/image-aspect-ratio">Image shape on developer.chrome.com</a>
+<a href="https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/image-aspect-ratio.js">The checker’s code on github.com</a>
+
+== symbols ==
+<g id="photos-cropped-never-stretched-pizza"><path fill="var(--dark)" d="M0 0h256v256H0z"/><path stroke="var(--ink)" stroke-width="3" d="M0 50h256M0 102h256M0 154h256M0 206h256"/><circle cx="128" cy="128" r="106" fill="var(--ink)"/><circle cx="128" cy="128" r="100" fill="var(--light)"/><circle cx="128" cy="128" r="84" fill="var(--edge)"/><circle cx="128" cy="128" r="79" fill="var(--screen)"/><path stroke="var(--edge)" stroke-width="3" d="M128 28v200M28 128h200M57 57l142 142M199 57L57 199"/><path stroke="var(--edge)" stroke-width="30" stroke-linecap="round" d="M104 73h.1M154 80h.1M184 112h.1M108 110h.1M72 104h.1M77 150h.1M148 146h.1M106 184h.1M154 184h.1M183 156h.1"/><path stroke="var(--dark)" stroke-width="23" stroke-linecap="round" d="M104 73h.1M154 80h.1M184 112h.1M108 110h.1M72 104h.1M77 150h.1M148 146h.1M106 184h.1M154 184h.1M183 156h.1"/><path fill="var(--light)" stroke="var(--ink)" stroke-width="2" d="M128 112Q131 95 148 100Q145 117 128 112l14-8M95 140Q112 139 113 156Q96 157 95 140l12 11M128 166Q143 175 132 190Q117 181 128 166l3 16"/></g>
+
+== style ==
+--h: 460px;
+.pic { flex: none; margin: 24px 16px; }
+.pic svg { height: 176px; }
+.name { display: flex; justify-content: space-between; padding: 0 16px 8px; font-size: 22px; line-height: 28px; }
+.name b { font-weight: 900; }
+.about { padding: 0 16px; line-height: 1.5; }
+.btn { margin: auto 16px 24px; }

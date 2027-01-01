@@ -1,0 +1,58 @@
+kind: law
+name: Chunking
+line: Break a long run into small sets and it’s easy to take in.
+
+== broken: drawing ==
+<div class="scr" style="--h:262px">
+  <div class="ab">Scorecard <span>Quail Fork</span></div>
+  <div class="bd" style="padding-inline:9px;gap:9px;padding-top:16px">
+    <span class="li" style="font-size:15px"><b>Dana</b><b>75</b></span>
+    <span class="run"><span>4</span><span>5</span><span>4</span><span>3</span><span>5</span><span>4</span><span>4</span><span>3</span><span>5</span><span>4</span><span>4</span><span>5</span><span>3</span><span>4</span><span>5</span><span>4</span><span>3</span><span>6</span></span>
+    <span class="li" style="font-size:15px;margin-top:40px"><b>Marcus</b><b>79</b></span>
+    <span class="run"><span>5</span><span>4</span><span>4</span><span>4</span><span>6</span><span>4</span><span>5</span><span>3</span><span>5</span><span>5</span><span>4</span><span>4</span><span>3</span><span>5</span><span>5</span><span>4</span><span>4</span><span>5</span></span>
+  </div>
+</div>
+
+== broken: caption ==
+Eighteen numbers in one run. How was the back nine?
+
+== followed: drawing ==
+<div class="scr" style="--h:262px">
+  <div class="ab">Scorecard <span>Quail Fork</span></div>
+  <div class="bd" style="padding-inline:9px;gap:9px;padding-top:16px">
+    <span class="li" style="font-size:15px"><b>Dana</b><b>75</b></span>
+    <span class="nines">
+      <span class="run"><span>4</span><span>5</span><span>4</span><span>3</span><span>5</span><span>4</span><span>4</span><span>3</span><span>5</span></span><span class="run"><span>4</span><span>4</span><span>5</span><span>3</span><span>4</span><span>5</span><span>4</span><span>3</span><span>6</span></span>
+      <span class="li">Front nine<b>37</b></span><span class="li">Back nine<b>38</b></span>
+    </span>
+    <span class="li" style="font-size:15px;margin-top:18px"><b>Marcus</b><b>79</b></span>
+    <span class="nines">
+      <span class="run"><span>5</span><span>4</span><span>4</span><span>4</span><span>6</span><span>4</span><span>5</span><span>3</span><span>5</span></span><span class="run"><span>5</span><span>4</span><span>4</span><span>3</span><span>5</span><span>5</span><span>4</span><span>4</span><span>5</span></span>
+      <span class="li">Front nine<b>40</b></span><span class="li">Back nine<b>39</b></span>
+    </span>
+  </div>
+</div>
+
+== followed: caption ==
+One break in the middle, and you can read it.
+
+== when it matters ==
+Long numbers, long forms, long pages.
+
+== broken when ==
+It’s one solid block, and your eye loses its place halfway through.
+
+== do this ==
+Cut it where people would naturally pause, and give each part a name or a total. Phone numbers have done this forever.
+
+== in short ==
+Cut a long number, form or page where people would naturally pause, and give each piece a name or a total.
+
+== source ==
+From the same 1956 paper by George Miller that gave us the number seven. <a href="https://lawsofux.com/chunking/">Chunking on lawsofux.com</a>
+
+== style ==
+.run { display: grid; grid-template-columns: repeat(18, 1fr); text-align: center; font-size: 14px; font-weight: 600; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); height: 30px; padding-inline: 3px; align-items: center; font-variant-numeric: tabular-nums; }
+.nines { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; }
+.nines > .run { grid-template-columns: repeat(9, 1fr); }
+.nines > .li { font-size: 13px; }

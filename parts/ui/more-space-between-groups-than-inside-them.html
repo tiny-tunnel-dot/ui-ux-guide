@@ -1,0 +1,61 @@
+kind: rule
+status: done
+name: More space between groups than inside them
+line: At least <b>double</b>.
+number: dou|ble
+backing: Rule of thumb
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 152"><use href="#more-space-between-groups-than-inside-them-map"/></svg>
+<div class="name">Visit us</div>
+<div class="facts">
+  <span>Opening hours</span><i class="gap"></i><span>Mon to Thu, 4 to 11</span><i class="gap"></i><span>Fri to Sun, noon to 1</span>
+  <i class="gap far"></i><span>Address</span><i class="gap"></i><span>48 Lantern Lane</span><i class="gap"></i><span>Behind the old mill</span>
+  <i class="gap far"></i><span>Phone</span><i class="gap"></i><span>555 0142</span>
+</div>
+
+== broken: says ==
+A bar’s Visit us page: a map with a pin, then opening hours, address and phone. A yellow bar fills each gap between the lines, and every bar is the same height, so the eight lines run together as one list.
+
+== broken: caption ==
+Every gap is 16px. Hours, address and phone run together as one list.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 152"><use href="#more-space-between-groups-than-inside-them-map"/></svg>
+<div class="name">Visit us</div>
+<div class="facts grouped">
+  <span>Opening hours</span><i class="gap"></i><span>Mon to Thu, 4 to 11</span><i class="gap"></i><span>Fri to Sun, noon to 1</span>
+  <i class="gap far"></i><span>Address</span><i class="gap"></i><span>48 Lantern Lane</span><i class="gap"></i><span>Behind the old mill</span>
+  <i class="gap far"></i><span>Phone</span><i class="gap"></i><span>555 0142</span>
+</div>
+
+== followed: says ==
+The same page with the same words. The yellow bars inside each group are now short, and the two between the groups are four times as tall, so you see three groups: hours, address and phone.
+
+== followed: caption ==
+8px inside a group, 32px between them. Now you see three groups before you read a word.
+
+== why ==
+People take things that sit close together as one thing. When every gap is the same, they have to read each line to work out where one part stops and the next one starts.
+
+== check it ==
+Look from far enough back that you can’t read the words. Can you still count the groups?
+
+== tell your ai ==
+Put at least twice as much space between groups as there is between the things inside a group. If the lines in a group are 8px apart, leave 16px or more before the next group.
+
+== source ==
+Nielsen Norman Group say to keep a form’s related parts close and leave more room around each group. The “double” is our own number.
+<a href="https://www.nngroup.com/articles/form-design-white-space/">White space in forms on nngroup.com</a>
+
+== symbols ==
+<g id="more-space-between-groups-than-inside-them-map"><path fill="var(--light)" d="M0 0h288v152H0z"/><path fill="var(--dark)" d="M0 96c60-34 84 14 140-6s80-66 148-58v44c-60-6-88 40-140 58S62 116 0 140z"/><path fill="none" stroke="var(--screen)" stroke-width="9" d="M44-6l38 164M-6 50l300-36M196-6l34 164M58 152l236-48"/><path fill="var(--ink)" d="M146 98l-20-34a24 24 0 1 1 40 0z"/><circle cx="146" cy="51" r="9" fill="var(--screen)"/></g>
+
+== style ==
+/* The gaps are the lesson, so a bar at one side fills each one */
+.name { flex: none; padding: 24px 16px; font-weight: 900; font-size: 24px; line-height: 1; }
+.facts { padding: 0 16px; line-height: 16px; font-weight: 600; }
+.facts span { display: block; }
+.gap { display: block; width: 40px; height: 16px; margin-left: auto; background: var(--yellow); border: 1.5px solid var(--ink); }
+.grouped .gap { height: 8px; }
+.grouped .far { height: 32px; }

@@ -1,0 +1,60 @@
+kind: rule
+status: done
+name: One main button
+line: <b>One</b> on each screen.
+number: One
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#one-main-button-card"/></svg>
+<div class="name">$50 gift card</div>
+<div class="about">For food, drinks and golf.</div>
+<div class="band">
+  <div class="btn">Buy a card</div>
+  <div class="btn">Check a balance</div>
+  <div class="btn">Report a lost card</div>
+</div>
+
+== broken: says ==
+A gift card page with a picture of two cards tied with a bow. Under it, a yellow frame goes round three buttons: Buy a card, Check a balance, and Report a lost card. All three are solid and look just the same.
+
+== broken: caption ==
+Three solid buttons in the yellow frame, all shouting. Which one did you come for?
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#one-main-button-card"/></svg>
+<div class="name">$50 gift card</div>
+<div class="about">For food, drinks and golf.</div>
+<div class="band">
+  <div class="btn">Buy a card</div>
+  <div class="btn line">Check a balance</div>
+  <div class="btn line">Report a lost card</div>
+</div>
+
+== followed: says ==
+The same page, with the same three buttons in the same yellow frame. Only Buy a card is solid. The other two are outlines.
+
+== followed: caption ==
+The same three buttons, but only “Buy a card” is solid. You see it first.
+
+== why ==
+When every button shouts, none of them stands out, and people have to read them all to find the one they came for.
+
+== check it ==
+Count the solid buttons on the screen. The same one on every row of a list counts once. If there’s more than one, pick the one most people came for and make the rest quieter.
+
+== tell your ai ==
+Give each screen one main button, a solid one, for what most people came to do. Make every other button an outline or a plain link. The same button on every row of a list counts as one.
+
+== source ==
+The UK government’s design system says to avoid having more than one on a page. Apple allows one or two. Making the rest outlines or links is our own way to do it, and so is counting the same button on every row as one.
+<a href="https://design-system.service.gov.uk/components/button/">Button on design-system.service.gov.uk</a>
+<a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Buttons on developer.apple.com</a>
+
+== symbols ==
+<g id="one-main-button-card"><path fill="var(--dark)" d="M0 0h288v176H0z"/><rect fill="var(--edge)" x="62" y="36" width="172" height="108" rx="10" transform="rotate(9 148 90)"/><g transform="rotate(-6 144 88)"><rect fill="var(--light)" x="54" y="32" width="180" height="112" rx="10"/><path fill="var(--screen)" d="M104 32h16v112h-16zM54 64h180v16H54z"/><path fill="var(--ink)" d="M112 72 88 116l10-1 6 8 12-46 12 46 6-8 10 1zM112 72C92 40 66 44 70 66c3 18 26 16 42 6zM112 72c20-32 46-28 42-6-3 18-26 16-42 6z"/><path fill="var(--light)" d="M100 68c-10-13-22-14-21-5 1 8 11 8 21 5zM124 68c10-13 22-14 21-5-1 8-11 8-21 5z"/><rect fill="var(--ink)" x="103" y="63" width="18" height="18" rx="5"/></g></g>
+
+== style ==
+.name { margin: 16px 16px 8px; font-weight: 900; font-size: 24px; line-height: 1; }
+.about { margin: 0 16px; line-height: 24px; }
+.band { margin: auto 16px 24px; display: grid; gap: 16px; }

@@ -1,0 +1,49 @@
+kind: law
+name: Postel’s Law
+line: Take what people give you in any sensible form, and tidy it up yourself.
+
+== broken: drawing ==
+<div class="scr" style="--h:256px">
+  <div class="ab">Get a text when it’s ready</div>
+  <div class="bd" style="gap:8px;padding-top:16px">
+    <span class="l">Mobile number</span>
+    <span class="f" style="height:42px;font-size:18px;border:2.5px solid var(--ink)">(415) 555-0134</span>
+    <span class="y" style="border:2px solid var(--ink);padding:8px 9px;display:flex;gap:8px;font-weight:700;line-height:1.25"><svg class="i"><use href="#close"/></svg>Wrong format. Numbers only, no spaces, dashes or ( ).</span>
+    <span class="btn off" style="margin-top:12px">Continue</span>
+  </div>
+</div>
+
+== broken: caption ==
+A perfectly good number, sent back to be retyped.
+
+== followed: drawing ==
+<div class="scr" style="--h:256px">
+  <div class="ab">Get a text when it’s ready</div>
+  <div class="bd" style="gap:8px;padding-top:16px">
+    <span class="l">Mobile number</span>
+    <span class="f" style="height:42px;font-size:18px;border:2.5px solid var(--ink)">(415) 555-0134</span>
+    <span class="y" style="border:2px solid var(--ink);padding:8px 9px;display:flex;gap:8px;font-weight:700;line-height:1.25"><svg class="i"><use href="#tick"/></svg><span>Got it. We’ll text you at <span style="white-space:nowrap">415-555-0134.</span></span></span>
+    <span class="btn" style="margin-top:12px">Continue</span>
+  </div>
+</div>
+
+== followed: caption ==
+Same typing. The app sorts out the format.
+
+== when it matters ==
+People type things in: phone numbers, dates, card numbers, searches.
+
+== broken when ==
+Someone gives the right answer and gets scolded for how they wrote it.
+
+== do this ==
+Accept every reasonable way of writing it, then store and show it one clean way. Ask again only when you truly can’t tell what they meant.
+
+== in short ==
+When people type in a phone number, a date or a search, accept every reasonable way of writing it, then store and show it one clean way. Ask again only when you truly can’t tell what they meant.
+
+== source ==
+Jon Postel, an internet pioneer, wrote it around 1980 as advice for how computers should talk to each other. <a href="https://lawsofux.com/postels-law/">Postel’s Law on lawsofux.com</a>
+
+== style ==
+.btn.off { background: var(--line); border-color: var(--line); color: var(--mute); }

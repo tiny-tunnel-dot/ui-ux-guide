@@ -1,0 +1,54 @@
+kind: law
+name: Discoverability
+line: If nobody comes across it, it may as well not be there.
+
+== broken: drawing ==
+<div class="scr" style="--h:268px">
+  <div class="ab"><span class="mn"><svg class="i"><use href="#menu"/></svg>Menu</span><b>Your bill</b><span>Table 6</span></div>
+  <div class="bd" style="gap:0;font-size:15px">
+    <span class="li" style="height:34px;border-bottom:1.5px solid var(--line)">4 burgers<span>$56.00</span></span>
+    <span class="li" style="height:34px;border-bottom:1.5px solid var(--line)">4 pale ales<span>$28.00</span></span>
+    <span class="li" style="height:46px;font-size:18px"><b>Total</b><b>$84.00</b></span>
+    <span class="miss" style="height:40px;margin-bottom:10px"></span>
+    <span class="btn">Pay $84.00</span>
+  </div>
+</div>
+<div class="meter"><span>Where “Split the bill” is</span><span style="display:flex;align-items:center;gap:5px;height:32px"><span class="chip" style="padding:0 4px">Menu</span>&rsaquo;<span class="chip" style="padding:0 4px">Account</span>&rsaquo;<span class="chip" style="padding:0 4px">Payments</span>&rsaquo;<span class="chip y" style="padding:0 6px;border:2px solid var(--ink);font-weight:800">Split</span></span></div>
+
+== broken: caption ==
+You can split the bill, but it’s three menus deep. Four friends will never know.
+
+== followed: drawing ==
+<div class="scr" style="--h:268px">
+  <div class="ab"><span class="mn"><svg class="i"><use href="#menu"/></svg>Menu</span><b>Your bill</b><span>Table 6</span></div>
+  <div class="bd" style="gap:0;font-size:15px">
+    <span class="li" style="height:34px;border-bottom:1.5px solid var(--line)">4 burgers<span>$56.00</span></span>
+    <span class="li" style="height:34px;border-bottom:1.5px solid var(--line)">4 pale ales<span>$28.00</span></span>
+    <span class="li" style="height:46px;font-size:18px"><b>Total</b><b>$84.00</b></span>
+    <span class="btn y" style="height:40px;margin-bottom:10px">Split the bill</span>
+    <span class="btn">Pay $84.00</span>
+  </div>
+</div>
+<div class="meter"><span>Where “Split the bill” is</span><span style="display:flex;align-items:center;gap:3px;height:32px"><span class="chip y" style="padding:0 8px;border:2px solid var(--ink);font-weight:800">On the bill</span></span></div>
+
+== followed: caption ==
+Now it’s on the bill, so people find it without looking for it.
+
+== when it matters ==
+You’ve added something useful, and hardly anyone uses it.
+
+== broken when ==
+Customers ask for a thing you already have.
+
+== do this ==
+Put it where people are at the moment they’d want it, not where it fits in your menus. Signifiers help once people are looking at a thing. This is whether they ever see it.
+
+== in short ==
+Put a useful feature where people are at the moment they’d want it, not where it fits in your menus.
+
+== source ==
+Finding what you expect to be there is one thing. This is about coming across something you didn’t know was there. <a href="https://www.nngroup.com/articles/navigation-ia-tests/">Low discoverability on nngroup.com</a>
+
+== style ==
+.chip { font-size: 12px; }
+.ab .mn { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--ink); }

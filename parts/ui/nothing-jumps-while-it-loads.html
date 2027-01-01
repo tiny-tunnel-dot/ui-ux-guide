@@ -1,0 +1,84 @@
+kind: rule
+status: done
+name: Nothing jumps while it loads
+line: A shift score of <b>0.1</b> or less.
+number: 0|.1
+backing: Guideline
+
+== broken: drawing ==
+<div class="when">As you go to tap</div>
+<div class="now">
+  <div class="top">Charity scramble</div>
+  <div class="team">Team Mulligan Stew</div>
+  <div class="btn spot">Check in</div>
+  <svg class="tip early"><use href="#tip"/></svg>
+</div>
+<div class="when">One second later</div>
+<div class="now">
+  <div class="top">Charity scramble</div>
+  <div class="team">Team Mulligan Stew</div>
+  <div class="ad"><svg><use href="#nothing-jumps-while-it-loads-grill"/></svg><div><b>Win a new grill</b><p>Ad</p></div></div>
+  <div class="btn spot">Check in</div>
+  <svg class="tip early"><use href="#tip"/><use href="#nothing-jumps-while-it-loads-hit"/></svg>
+</div>
+
+== broken: says ==
+A charity golf scramble’s check-in page, at two moments. As you go to tap, a fingertip is on the yellow Check in button. One second later, an ad for a grill has arrived above the button and pushed it down. The finger hasn’t moved, so it taps the ad.
+
+== broken: caption ==
+You go to tap the yellow button. An ad loads, the button drops, and you’ve tapped the ad.
+
+== followed: drawing ==
+<div class="when">As you go to tap</div>
+<div class="now">
+  <div class="top">Charity scramble</div>
+  <div class="team">Team Mulligan Stew</div>
+  <div class="ad room"><p>Ad</p></div>
+  <div class="btn spot">Check in</div>
+  <svg class="tip"><use href="#tip"/></svg>
+</div>
+<div class="when">One second later</div>
+<div class="now">
+  <div class="top">Charity scramble</div>
+  <div class="team">Team Mulligan Stew</div>
+  <div class="ad"><svg><use href="#nothing-jumps-while-it-loads-grill"/></svg><div><b>Win a new grill</b><p>Ad</p></div></div>
+  <div class="btn spot">Check in</div>
+  <svg class="tip"><use href="#tip"/><use href="#nothing-jumps-while-it-loads-hit"/></svg>
+</div>
+
+== followed: says ==
+The same page at the same two moments. As you go to tap, a space marked Ad is already being kept above the yellow Check in button. One second later the ad has filled it, the button hasn’t moved, and the finger taps Check in.
+
+== followed: caption ==
+The ad’s space was kept from the start. The yellow button stays put, so your tap lands on it.
+
+== why ==
+When a page moves as it loads, people lose their place or tap the wrong thing. The shift score is how much of the screen a jump touches, times how far things move. If nothing moves, it’s 0.
+
+== check it ==
+Open your page on a phone, away from the wifi, and hold a finger just above the main button. Watch until it’s all there. If the button moves, that’s a jump.
+
+== tell your ai ==
+Keep the page still while it loads: a layout shift score (CLS) of 0.1 or less. Save the right amount of room for every photo, ad, banner and video before it arrives, and never add anything above what’s already on the screen unless someone tapped for it.
+
+== source ==
+Google calls 0.1 or less good and anything over 0.25 poor. If a page jumps a few times in a row, the scores add up. A move that comes right after someone’s own tap doesn’t count.
+<a href="https://web.dev/articles/cls">Cumulative Layout Shift on web.dev</a>
+
+== symbols ==
+<symbol id="nothing-jumps-while-it-loads-grill" viewBox="0 0 48 48"><path fill="none" stroke="var(--ink)" stroke-width="3" d="m17 30-7 16M31 30l7 16M13 40h22"/><path fill="var(--dark)" d="M5 23h38q-2 13-19 13T5 23zM5 20Q7 7 24 7t19 13z"/><path fill="var(--ink)" d="M19 2h10v4H19z"/></symbol>
+<path id="nothing-jumps-while-it-loads-hit" fill="none" stroke="var(--ink)" stroke-width="4" d="M18-18v12M-4-12l7 10M40-12l-7 10M-16 5l11 5M52 5l-11 5"/>
+
+== style ==
+--h: 512px;
+.when, .team { flex: none; display: flex; align-items: center; height: 40px; padding: 0 16px; font-weight: 600; }
+.when { height: 32px; background: var(--ink); color: var(--pale); }
+.now { position: relative; height: 224px; overflow: clip; }
+.top { min-height: 48px; }
+.ad { display: flex; align-items: center; gap: 8px; height: 56px; margin-bottom: 16px; padding: 0 16px; background: var(--light); line-height: 1.2; }
+.room { padding: 19.2px 0 0 72px; background: var(--soft); }
+.ad svg { width: 48px; height: 48px; }
+.ad p { font-size: 12px; font-weight: 600; }
+.btn { margin: 0 16px; border-radius: 8px; }
+.tip { position: absolute; top: 176px; left: 216px; width: 36px; height: 120px; overflow: visible; }
+.early { top: 104px; }

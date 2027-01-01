@@ -1,0 +1,47 @@
+kind: law
+name: Pareto Principle
+line: Most of the use comes from a few of the features.
+
+== broken: drawing ==
+<div class="scr" style="--h:318px">
+  <div class="ab">League home <span>Bar = how much it’s used</span></div>
+  <div style="padding:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;grid-auto-rows:58px">
+    <span class="tl">Rules<i class="use" style="--u:4%"></i></span><span class="tl">Photos<i class="use" style="--u:7%"></i></span><span class="tl">Tee times<i class="use" style="--u:82%"></i></span>
+    <span class="tl">Shop<i class="use" style="--u:3%"></i></span><span class="tl">News<i class="use" style="--u:8%"></i></span><span class="tl">Chat<i class="use" style="--u:10%"></i></span>
+    <span class="tl">Map<i class="use" style="--u:4%"></i></span><span class="tl">Add score<i class="use" style="--u:96%"></i></span><span class="tl">Stats<i class="use" style="--u:9%"></i></span>
+    <span class="tl">Dues<i class="use" style="--u:3%"></i></span><span class="tl">Polls<i class="use" style="--u:5%"></i></span><span class="tl">Help<i class="use" style="--u:3%"></i></span>
+  </div>
+</div>
+
+== broken: caption ==
+Twelve equal tiles. The bars show two do most of the work.
+
+== followed: drawing ==
+<div class="scr" style="--h:318px">
+  <div class="ab">League home <span>Bar = how much it’s used</span></div>
+  <div class="two" style="padding:10px 12px 8px;gap:7px">
+    <span class="tl" style="height:124px;border:2px solid var(--ink);font-size:22px;line-height:1.05;font-weight:800;padding:10px"><span>Add <br>score</span><i class="use" style="--u:96%;height:16px"></i></span><span class="tl" style="height:124px;border:2px solid var(--ink);font-size:22px;line-height:1.05;font-weight:800;padding:10px"><span>Tee <br>times</span><i class="use" style="--u:82%;height:16px"></i></span>
+  </div>
+  <div style="padding:0 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px 6px;grid-auto-rows:54px">
+    <span class="tl" style="padding:7px 5px">Stats<i class="use" style="--u:9%"></i></span><span class="tl" style="padding:7px 5px">Chat<i class="use" style="--u:10%"></i></span><span class="tl" style="padding:7px 5px">News<i class="use" style="--u:8%"></i></span><span class="tl" style="padding:7px 5px">Photos<i class="use" style="--u:7%"></i></span><span class="tl" style="padding:7px 5px">Polls<i class="use" style="--u:5%"></i></span>
+    <span class="tl" style="padding:7px 5px">Rules<i class="use" style="--u:4%"></i></span><span class="tl" style="padding:7px 5px">Map<i class="use" style="--u:4%"></i></span><span class="tl" style="padding:7px 5px">Dues<i class="use" style="--u:3%"></i></span><span class="tl" style="padding:7px 5px">Shop<i class="use" style="--u:3%"></i></span><span class="tl" style="padding:7px 5px">Help<i class="use" style="--u:3%"></i></span>
+  </div>
+</div>
+
+== followed: caption ==
+The two that do the work get the room.
+
+== when it matters ==
+Deciding what goes on the first screen, and what to fix first.
+
+== broken when ==
+The thing people open every day is no bigger than the thing nobody has opened since spring.
+
+== do this ==
+Find out what people really use. Give those few the most room and the most care, and keep the rest within reach. Often quoted as 80/20, but your own split may differ.
+
+== source ==
+Named after Vilfredo Pareto, an economist who saw that 20% of Italy’s people owned 80% of its land. <a href="https://lawsofux.com/pareto-principle/">Pareto Principle on lawsofux.com</a>
+
+== style ==
+.use { display: block; height: 9px; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--yellow) var(--u), var(--ink) 0 calc(var(--u) + 1.5px), var(--screen) 0); }

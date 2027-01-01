@@ -1,0 +1,68 @@
+kind: law
+name: Doherty Threshold
+line: Answer inside 400 milliseconds and people stay with you.
+
+== broken: drawing ==
+<div class="scr" style="--h:150px">
+  <div class="ab">Edit score</div>
+  <div class="bd"><span class="li" style="font-size:14px;height:34px">Hole 7<b>5 strokes</b></span>
+    <div class="stk slow"><span class="btn y b1">Save</span><span class="btn o b3"><svg class="i"><use href="#tick"/></svg>Saved</span></div></div>
+</div>
+<svg viewBox="0 0 284 104" width="284" height="104">
+  <path d="M15 30h198v34H15z" class="miss"/>
+  <path d="M213 29h57v36h-57z" fill="var(--ink)"/>
+  <g font-size="13" font-weight="700"><text x="134" y="52" text-anchor="middle" fill="var(--ink)">Nothing happens</text><text x="241.5" y="52" text-anchor="middle" style="fill:var(--screen)">Saved</text></g>
+  <path d="M54.5 20v56" stroke="var(--ink)" stroke-width="3"/><path d="M15 68v8M213 68v8" stroke="var(--ink)" stroke-width="2"/>
+  <g font-size="12" font-weight="600" fill="var(--ink)"><text x="14" y="92">Tap</text><text x="53" y="92" font-weight="800">400 ms</text><text x="212" y="92">2 seconds</text></g>
+  <path class="ph" d="M54.5 18 46.5 5h16z" fill="var(--ink)"/>
+</svg>
+
+== broken: caption ==
+Tap, then nothing for two seconds. Did it work?
+
+== followed: drawing ==
+<div class="scr" style="--h:150px">
+  <div class="ab">Edit score</div>
+  <div class="bd"><span class="li" style="font-size:14px;height:34px">Hole 7<b>5 strokes</b></span>
+    <div class="stk fast"><span class="btn y b1">Save</span><span class="btn y b2">Saving…</span><span class="btn o b3"><svg class="i"><use href="#tick"/></svg>Saved</span></div></div>
+</div>
+<svg viewBox="0 0 284 104" width="284" height="104">
+  <path d="M15 30h198v34H15z" style="fill:var(--screen)" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M25 30h188v34H25z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M213 29h57v36h-57z" fill="var(--ink)"/>
+  <g font-size="13" font-weight="700"><text x="134" y="52" text-anchor="middle" fill="var(--ink)">Saving…</text><text x="241.5" y="52" text-anchor="middle" style="fill:var(--screen)">Saved</text></g>
+  <path d="M54.5 20v56" stroke="var(--ink)" stroke-width="3"/><path d="M15 68v8M213 68v8" stroke="var(--ink)" stroke-width="2"/>
+  <g font-size="12" font-weight="600" fill="var(--ink)"><text x="14" y="92">Tap</text><text x="53" y="92" font-weight="800">400 ms</text><text x="212" y="92">2 seconds</text></g>
+  <path class="ph" d="M54.5 18 46.5 5h16z" fill="var(--ink)"/>
+</svg>
+
+== followed: caption ==
+It answers right away, then finishes the job.
+
+== when it matters ==
+Every tap, every save, every search.
+
+== broken when ==
+People tap twice because they can’t tell whether the first one took.
+
+== do this ==
+Show that you heard the tap right away, even when the real work takes longer. If there’s a wait, say what’s happening, and never show progress that isn’t real.
+
+== source ==
+It grew out of a 1982 IBM paper by Walter Doherty and Arvind Thadhani, which pushed for answers in under a second when two was thought fine. The 400 figure came later. <a href="https://lawsofux.com/doherty-threshold/">Doherty Threshold on lawsofux.com</a>
+
+== style ==
+.stk { display: grid; }
+.stk > * { grid-area: 1 / 1; }
+.stk .b2, .stk .b3 { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* plays twice when the row is opened, then rests on the still picture */
+  [open] & .ph { animation: doherty-threshold-ph 5s linear 2; }
+  [open] & .slow .b1 { animation: doherty-threshold-off40 5s 2; } [open] & .slow .b3 { animation: doherty-threshold-on40 5s 2; }
+  [open] & .fast .b2 { animation: doherty-threshold-mid 5s 2; } [open] & .fast .b3 { animation: doherty-threshold-on40 5s 2; }
+}
+@keyframes doherty-threshold-ph { 0% { transform: translateX(-39.5px); } 48.4%, 100% { transform: translateX(200px); } }
+@keyframes doherty-threshold-off40 { 0%, 40.4% { opacity: 1; } 40.5%, 100% { opacity: 0; } }
+@keyframes doherty-threshold-on40 { 0%, 40.4% { opacity: 0; } 40.5%, 100% { opacity: 1; } }
+@keyframes doherty-threshold-mid { 0%, 1.9% { opacity: 0; } 2%, 40.4% { opacity: 1; } 40.5%, 100% { opacity: 0; } }
+.fast .b2 { opacity: 1; }

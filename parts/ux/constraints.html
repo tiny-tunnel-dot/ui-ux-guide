@@ -1,0 +1,53 @@
+kind: law
+name: Constraints
+line: If a choice can’t work, don’t let people make it.
+
+== broken: drawing ==
+<div class="scr" style="--h:310px">
+  <div class="ab">Book a table <span>June</span></div>
+  <div class="bd" style="gap:16px">
+    <div class="days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      <i class="y mon"></i><i></i><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>10</b><b>11</b><b>12</b><b>13</b><b>14</b><b class="pick">15</b><b>16</b><b>17</b><b>18</b><b>19</b><b>20</b><b>21</b><b>22</b><b>23</b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b>29</b><b>30</b></div>
+    <span class="say" style="height:46px;border:0;padding:0;text-wrap:balance"><svg class="i"><use href="#close"/></svg>Sorry, we’re closed on Mondays. Try another day.</span>
+  </div>
+</div>
+
+== broken: caption ==
+Every day looks open. You pick Monday the 15th, and only then does it say no.
+
+== followed: drawing ==
+<div class="scr" style="--h:310px">
+  <div class="ab">Book a table <span>June</span></div>
+  <div class="bd" style="gap:16px">
+    <div class="days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      <i class="y mon"></i><i></i><b class="shut">1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b class="shut">8</b><b>9</b><b>10</b><b>11</b><b>12</b><b>13</b><b>14</b><b class="shut">15</b><b>16</b><b>17</b><b>18</b><b>19</b><b>20</b><b>21</b><b class="shut">22</b><b>23</b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b class="shut">29</b><b>30</b></div>
+    <span class="say" style="height:46px;border:0;padding:0;text-wrap:balance">We’re closed on Mondays. Pick any other day.</span>
+  </div>
+</div>
+
+== followed: caption ==
+Mondays are crossed out and can’t be picked, so nobody gets told no.
+
+== when it matters ==
+There’s a firm rule about what can be picked: opening days, sizes in stock, how many fit at a table.
+
+== broken when ==
+The screen lets people pick something, then tells them off for picking it.
+
+== do this ==
+Block what can’t work and say why. Only block what truly can’t: if someone’s answer is fine but written oddly, take it, as in Postel’s Law.
+
+== in short ==
+Block choices that can’t work, such as days you’re closed, and say why. Only block what truly can’t: if someone’s answer is fine but written oddly, take it.
+
+== source ==
+Think of booking a flight: you can’t come home before you leave, so a good calendar won’t let you try. <a href="https://www.nngroup.com/articles/slips/">Helpful constraints on nngroup.com</a>
+
+== style ==
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 10px; position: relative; text-align: center; font-size: 12px; font-weight: 600; }
+.days span { height: 20px; margin-inline: -4px; }
+.days b { position: relative; height: 28px; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 6px; background: var(--screen); font-size: 14px; }
+/* the mark goes round Mondays, so the days themselves look like any others */
+.days .mon { position: absolute; grid-area: 2 / 2 / 7 / 3; inset: -7px; border-radius: 12px; }
+.days .pick { box-shadow: 0 0 0 2.5px var(--ink); }
+.days .shut { border-color: transparent; background: none; text-decoration: line-through; text-decoration-thickness: 1.5px; }

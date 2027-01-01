@@ -1,0 +1,81 @@
+kind: rule
+status: done
+name: Nothing scrolls sideways
+line: It fits a screen <b>320px</b> wide.
+number: 320|px
+backing: Standard
+
+== broken: drawing ==
+<div class="phone">
+  <div class="top">Club rental</div>
+  <svg class="clubs"><use href="#nothing-scrolls-sideways-clubs"/></svg>
+  <div class="rates wide">
+    <i class="spot"></i>
+    <div class="head"><b></b><i>9 holes</i><i>18 holes</i><i>All day</i></div>
+    <div><b>Full set</b><i>$25</i><i>$40</i><i>$55</i></div>
+    <div><b>Half set</b><i>$15</i><i>$25</i><i>$35</i></div>
+    <div><b>Putter</b><i>$4</i><i>$6</i><i>$9</i></div>
+    <div><b>Pull cart</b><i>$5</i><i>$8</i><i>$12</i></div>
+  </div>
+  <div class="btn">Rent clubs</div>
+</div>
+
+== broken: says ==
+A picture of a phone showing a golf club’s rental prices, for 9 holes, 18 holes and all day. The price list is wider than the phone. Its last column, the all-day prices on a yellow block, hangs out past the phone’s right side.
+
+== broken: caption ==
+The all-day prices, in yellow, are off the side of the phone. You’d have to drag the page across to see them.
+
+== followed: drawing ==
+<div class="phone">
+  <div class="top">Club rental</div>
+  <svg class="clubs"><use href="#nothing-scrolls-sideways-clubs"/></svg>
+  <div class="rates">
+    <i class="spot"></i>
+    <div class="head"><b></b><i>9 holes</i><i>18 holes</i><i>All day</i></div>
+    <div><b>Full set</b><i>$25</i><i>$40</i><i>$55</i></div>
+    <div><b>Half set</b><i>$15</i><i>$25</i><i>$35</i></div>
+    <div><b>Putter</b><i>$4</i><i>$6</i><i>$9</i></div>
+    <div><b>Pull cart</b><i>$5</i><i>$8</i><i>$12</i></div>
+  </div>
+  <div class="btn">Rent clubs</div>
+</div>
+
+== followed: says ==
+The same phone and the same prices, with the columns closer together. The whole list is inside the phone now, with the all-day prices on their yellow block at its right side.
+
+== followed: caption ==
+The same prices, with the columns closer together. All of them are on the phone.
+
+== why ==
+If a page is wider than the screen, people have to push it back and forth to read it. It’s hard work, and they lose their place. It also hits anyone who zooms in to read.
+
+== check it ==
+Find the smallest phone you can. On each page, put a finger down and drag left. If the page slides over, something on it is too wide.
+
+== tell your ai ==
+Make every page fit a screen 320px wide with no sideways scrolling. Shrink, wrap or stack whatever doesn’t fit. If a map, a big table or a row of cards has to scroll sideways, put it in a box that scrolls by itself, so the page stays still.
+
+== source ==
+It’s in WCAG, the standard for making websites work for everyone, at level AA. It lets off things that need the width, such as maps and tables of data, and a row of cards can slide if each card fits. Getting a short price list to fit anyway is our own advice.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Reflow on w3.org</a>
+
+== symbols ==
+<symbol id="nothing-scrolls-sideways-clubs" viewBox="-4 0 220 72"><path fill="var(--light)" d="M-4 0h220v72H-4z"/><path fill="var(--dark)" d="M-4 60h220v12H-4z"/><path stroke="var(--ink)" stroke-width="4" d="M62 0 51 40M122 0l-9 42M178 0v50"/><path fill="var(--ink)" d="M54 36v24H28q-14 0-14-10 0-14 22-14zM117 38l-3 22H88q-8 0-6-6z"/><path stroke="var(--light)" stroke-width="2" d="m92 55 20-6M95 58l17-4"/><path fill="var(--ink)" d="M182 48v12h-36V48z"/></symbol>
+
+== style ==
+/* A picture of a phone, with room beside it to show what hangs off */
+background: var(--light);
+.phone { position: absolute; left: 8px; top: 16px; width: 232px; height: 448px; display: flex; flex-direction: column; border: 6px solid var(--ink); border-radius: 24px; background: var(--screen); }
+.top { min-height: 48px; padding: 0 8px; border-radius: 17px 17px 0 0; }
+.clubs { flex: none; width: 220px; height: 72px; }
+.rates { --cols: 75px 42px 47px 48px; position: relative; flex: 1; width: 220px; display: grid; grid-template-rows: 44px repeat(4, 1fr); }
+.wide { --cols: 84px 64px 64px 52px; width: 272px; }
+.rates div { position: relative; display: grid; grid-template-columns: var(--cols); align-items: center; padding-left: 8px; border-top: 1px solid var(--ink); text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rates .head { border: 0; font-size: 12px; }
+.rates b { text-align: left; }
+.rates i { padding-right: 8px; font-style: normal; }
+.head i { width: min-content; margin-left: auto; }
+.spot { position: absolute; inset: 0 0 0 auto; width: 48px; }
+.wide .spot { width: 52px; }
+.btn { margin: 16px 8px; border-radius: 8px; }

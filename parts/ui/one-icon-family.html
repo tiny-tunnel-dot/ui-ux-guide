@@ -1,0 +1,59 @@
+kind: rule
+status: done
+name: One icon family
+line: One set, matching side by side, no emoji.
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#one-icon-family-patio"/></svg>
+<div class="name">The patio</div>
+<div class="has">
+  <div><b class="spot"><svg class="i"><path fill="var(--ink)" stroke="none" d="M8 8h32v32H8z"/><path style="stroke:var(--screen);stroke-width:5" d="M19 35V15h7a6 6 0 0 1 0 12h-7"/></svg></b>Free parking</div>
+  <div><b class="spot"><svg class="i"><path style="stroke-width:1" d="M0 17a34 34 0 0 1 48 0M6 24a25 25 0 0 1 36 0M12 31a17 17 0 0 1 24 0M18 38a9 9 0 0 1 12 0M24 42v2"/></svg></b>Wifi</div>
+  <div><b class="spot"><svg class="i"><path style="stroke-width:6;stroke-linecap:round" d="M14 5v38M4 5v7q0 7 10 7t10-7V5M44 43V6q-11 6-11 21h11"/></svg></b>Food till ten</div>
+  <div><b class="spot"><svg class="i"><g stroke="none"><circle cx="24" cy="25" r="20" fill="var(--light)"/><path fill="var(--mute)" d="M12 6C-4 4-3 30 4 33Q12 28 14 12zM36 6C52 4 51 30 44 33Q36 28 34 12z"/><ellipse cx="24" cy="34" rx="12" ry="10" fill="var(--screen)"/><path fill="var(--edge)" d="M20 38h8v6a4 4 0 0 1-8 0z"/><path fill="var(--ink)" d="M18 27h12l-5 6v5h-2v-5z"/></g><path style="stroke-width:7;stroke-linecap:round" d="M16 21h.1M32 21h.1"/><path style="stroke:var(--screen);stroke-linecap:round" d="M17 20h.1M33 20h.1"/></svg></b>Dogs welcome</div>
+</div>
+
+== broken: says ==
+A page about a bar’s patio, with a table under an umbrella and four icons on yellow squares. Free parking is a small solid block, Wifi is in very thin lines, Food till ten is in fat lines, and Dogs welcome is an emoji of a dog’s face.
+
+== broken: caption ==
+Four icons in four styles: a solid block, very thin lines, fat lines and an emoji.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#one-icon-family-patio"/></svg>
+<div class="name">The patio</div>
+<div class="has">
+  <div><b class="spot"><svg class="i"><path d="M6 6h36v36H6zM19 35V14h7a6 6 0 0 1 0 12h-7"/></svg></b>Free parking</div>
+  <div><b class="spot"><svg class="i"><path d="M4 19a28 28 0 0 1 40 0M11 27a18 18 0 0 1 26 0M18 35a9 9 0 0 1 12 0M24 39v4"/></svg></b>Wifi</div>
+  <div><b class="spot"><svg class="i"><path d="M15 5v38M7 5v9q0 6 8 6t8-6V5M40 43V7q-9 5-9 20h9"/></svg></b>Food till ten</div>
+  <div><b class="spot"><svg class="i"><path d="M13 9h22v19q0 14-11 14T13 28zM13 9l-8 6v16l8 2M35 9l8 6v16l-8 2M19 18v5M29 18v5M20 30h8l-4 4z"/></svg></b>Dogs welcome</div>
+</div>
+
+== followed: says ==
+The same page with the same words. On the yellow squares, all four icons are now the same size, in lines of the same thickness, and the dog is a line drawing like the rest.
+
+== followed: caption ==
+The same four things as one set: one size, one line thickness, no emoji.
+
+== why ==
+Icons that don’t match look borrowed. The heavy ones stand out from the rest, even when they matter no more.
+
+== check it ==
+Look at the icons that sit side by side and squint. Does one look bigger, darker or more colorful than the rest? It’s from another family.
+
+== tell your ai ==
+Take every icon from one icon set. Icons that sit together get the same size and line thickness. Never mix solid icons with outlined ones, and never use an emoji as an icon.
+
+== source ==
+Apple’s design guide asks for a consistent size, line thickness and level of detail across an app’s icons. It doesn’t mention emoji. Leaving them out is our own rule.
+<a href="https://developer.apple.com/design/human-interface-guidelines/icons">Icons on developer.apple.com</a>
+
+== symbols ==
+<g id="one-icon-family-patio"><path fill="var(--light)" d="M0 0h288v176H0z"/><circle cx="256" cy="32" r="16" fill="var(--screen)"/><path fill="var(--dark)" d="M0 152h288v24H0z"/><path fill="var(--ink)" d="M140 64h8v88h-8zM116 144h56v8h-56zM92 104h104v8H92zM40 84h8v68h-8zM48 118h32v8H48zM72 126h8v26h-8zM240 84h8v68h-8zM208 118h32v8h-32zM208 126h8v26h-8z"/><path fill="var(--screen)" d="M48 72Q60 22 144 18T240 72zM112 88h12v16h-12zM166 88h12v16h-12z"/><path fill="var(--dark)" d="M80 72Q92 26 144 18Q112 34 112 72zM176 72Q176 34 144 18Q196 26 208 72z"/></g>
+
+== style ==
+.name { flex: none; padding: 24px 16px 16px; font-size: 28px; line-height: 1; font-weight: 900; }
+.has { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 0 16px; font-weight: 700; }
+.has b { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 8px; }
+.i { width: 48px; height: 48px; stroke-width: 3; }

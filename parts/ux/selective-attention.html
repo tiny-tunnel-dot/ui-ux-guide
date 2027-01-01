@@ -1,0 +1,67 @@
+kind: law
+name: Selective Attention
+line: People look for what they came for and filter out the rest.
+
+== broken: drawing ==
+<div class="scr" style="--h:356px">
+  <div class="ab">My rounds</div>
+  <div class="promo">
+    <span class="big">BIG CLUB NEWS!</span>
+    <span class="li"><span class="hl">Use the Mill Road gate</span><span class="btn sm o">Tap now</span></span>
+  </div>
+  <div class="bd" style="padding-top:14px">
+    <div style="border:2px solid var(--ink);border-radius:9px;padding:12px;display:grid;gap:4px">
+      <span class="sub">Saturday, June 13</span>
+      <span class="li"><b style="font-size:30px;line-height:1">8:00 AM</b><svg class="i" style="width:30px;height:30px"><use href="#eye"/></svg></span>
+      <span class="sub">Quail Fork, 4 players</span>
+      <span class="miss news"></span>
+    </div>
+  </div>
+  <span class="btn o low">All my rounds</span>
+</div>
+
+== broken: caption ==
+The eye is where people look: at their time, not at the “ad” with the news.
+
+== followed: drawing ==
+<div class="scr" style="--h:356px">
+  <div class="ab">My rounds</div>
+  <div class="promo">
+    <span class="big">BIG CLUB NEWS!</span>
+    <span class="li"><span class="hl">Use the Mill Road gate</span><span class="btn sm o">Tap now</span></span>
+  </div>
+  <div class="bd" style="padding-top:14px">
+    <div style="border:2px solid var(--ink);border-radius:9px;padding:12px;display:grid;gap:4px">
+      <span class="sub">Saturday, June 13</span>
+      <span class="li"><b style="font-size:30px;line-height:1">8:00 AM</b><svg class="i" style="width:30px;height:30px"><use href="#eye"/></svg></span>
+      <span class="sub">Quail Fork, 4 players</span>
+      <span class="y news">Use the Mill Road gate</span>
+    </div>
+  </div>
+  <span class="btn o low">All my rounds</span>
+</div>
+
+== followed: caption ==
+The eye is where people look, and now the news is there too.
+
+== when it matters ==
+You have news people need, and they came for something else.
+
+== broken when ==
+Something important sits in a banner, a side column or anything else shaped like an ad.
+
+== do this ==
+Put the message on the thing it’s about, at the place people already look. Keep it as plain as the rest of the page.
+
+== in short ==
+Put news people need on the thing it’s about, where they already look, and not in a banner or a side column. Keep it as plain as the rest of the page.
+
+== source ==
+Built up from attention studies in the 1950s, by Colin Cherry and Donald Broadbent among others. <a href="https://lawsofux.com/selective-attention/">Selective Attention on lawsofux.com</a>
+
+== style ==
+.news { display: flex; align-items: center; height: 34px; margin-top: 5px; padding-inline: 10px; border-radius: 0; font-weight: 700; font-size: 14px; }
+.miss.news { border-radius: 2px; }  /* any less, and an iPhone leaves out the dashes at the sides */
+.promo { height: 100px; background: var(--ink) repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--mute) 14px 28px); color: var(--screen); padding-inline: 14px; display: grid; gap: 8px; align-content: center; font-size: 13px; font-weight: 700; }
+.promo .big { justify-self: start; font-size: 22px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: -.02em; background: var(--ink); padding: 2px 6px; margin-left: -6px; }
+.promo .btn { border-radius: 99px; height: 26px; }

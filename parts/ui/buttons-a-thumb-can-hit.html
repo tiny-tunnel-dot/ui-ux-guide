@@ -1,0 +1,65 @@
+kind: rule
+status: done
+name: Buttons a thumb can hit
+line: At least <b>44px</b> tall and wide.
+number: 44|px
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 80"><use href="#buttons-a-thumb-can-hit-club"/></svg>
+<div class="name">Lunch for the crew</div>
+<div class="item"><span>2 club sandwiches</span><span>$24</span><div class="tiny"><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item"><span>1 Caesar salad</span><span>$13</span><div class="tiny"><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item"><span>3 iced teas</span><span>$9</span><div class="tiny"><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item sum"><span>Total</span><span>$46</span></div>
+<div class="btn">Place the order</div>
+
+== broken: says ==
+An order called Lunch for the crew: 2 club sandwiches at $24, 1 Caesar salad at $13, 3 iced teas at $9, total $46. Under each line, a tiny yellow Edit button and a tiny yellow Remove button touch each other. They’re 24px tall.
+
+== broken: caption ==
+Edit and Remove are 24px tall, and they touch. Aim for one and you can hit the other.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 80"><use href="#buttons-a-thumb-can-hit-club"/></svg>
+<div class="name">Lunch for the crew</div>
+<div class="item"><span>2 club sandwiches</span><span>$24</span><div><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item"><span>1 Caesar salad</span><span>$13</span><div><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item"><span>3 iced teas</span><span>$9</span><div><b class="spot">Edit</b><b class="spot">Remove</b></div></div>
+<div class="item sum"><span>Total</span><span>$46</span></div>
+<div class="btn">Place the order</div>
+
+== followed: says ==
+The same order, with every line in the same place. The yellow Edit and Remove buttons are now 44px tall, with a clear gap between them.
+
+== followed: caption ==
+The same buttons at 44px, with a gap between them. Your thumb hits the one you meant.
+
+== why ==
+Small buttons are easy to miss. When they touch, a miss can land on the one next door: you go to edit a sandwich and remove it.
+
+== check it ==
+Hold your phone in one hand and tap each button with your thumb, at normal speed. If you slow down to aim, or hit the wrong one, it’s too small or too close.
+
+== tell your ai ==
+Make everything people tap at least 44px tall and 44px wide, except a link inside a sentence. Leave at least 8px between one and the next, though rows in a list and days in a calendar may touch if each is at least 44px tall. Where there’s truly no room, never go under 24px.
+
+== source ==
+Apple asks for at least 44 by 44 points, its own unit, which we count as 44px on a web page. The 24 is from WCAG, the standard for making websites work for everyone, at level AA. It lets off links in a sentence, and smaller ones with enough space round them. The 8 is ours, and so is letting rows and days touch.
+<a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Buttons on developer.apple.com</a>
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Target size on w3.org</a>
+
+== symbols ==
+<g id="buttons-a-thumb-can-hit-club"><path fill="var(--dark)" d="M0 0h288v80H0z"/><g fill="var(--light)"><rect x="216" y="20" width="56" height="9" rx="3"/><rect x="216" y="40" width="56" height="9" rx="3"/><rect x="216" y="60" width="56" height="9" rx="3"/></g><path fill="var(--screen)" d="M214 30h60l-6 7-8-5-8 5-8-5-8 5-8-5-8 5zM214 50h60l-6 7-8-5-8 5-8-5-8 5-8-5-8 5z"/><path fill="var(--pale)" d="M243 8h2v12h-2z"/><circle fill="var(--pale)" cx="244" cy="10" r="5"/></g>
+
+== style ==
+--h: 520px;
+.name { position: absolute; left: 16px; top: 28px; background: var(--dark); color: var(--pale); font-weight: 800; font-size: 20px; line-height: 24px; }
+.item { flex: none; display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0 16px; padding: 16px 0; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.item + .item { border-top: 1px solid var(--ink); }
+.item div { grid-column: 1 / 3; display: flex; gap: 16px; height: 44px; }
+.item b { display: grid; place-items: center; height: 44px; padding: 0 16px; font-weight: 700; }
+.item .tiny { gap: 0; }
+.tiny b { height: 24px; padding: 0 8px; }
+.sum { font-weight: 800; }
+.btn { margin: 8px 16px; }

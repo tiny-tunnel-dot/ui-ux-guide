@@ -1,0 +1,59 @@
+kind: rule
+status: done
+name: Loose paragraphs, tight headlines
+line: Line spacing of at least <b>1.5</b> for paragraphs, and 1 to 1.35 for headlines.
+number: 1|.5
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 168"><use href="#loose-paragraphs-tight-headlines-mic"/></svg>
+<div class="bad">
+  <div class="name">Open mic<br/>on Thursday<i class="spot">1.9</i></div>
+  <div class="say">Bring a song, a poem or a story that’s nearly true. You get ten minutes, a stool and a warm crowd. Sign up at the bar by 7:30. First-timers go on early, and their first drink is on us. Clapping is free of charge.<i class="spot">1.1</i></div>
+</div>
+
+== broken: says ==
+A bar’s page for a night out: a microphone, the headline Open mic on Thursday, and a paragraph about it. The headline’s two lines are far apart, and the paragraph’s eight lines are jammed together. Yellow blocks as tall as one line’s spacing say 1.9 beside the headline and 1.1 beside the paragraph.
+
+== broken: caption ==
+The headline has come apart into two, and the paragraph is packed solid. The yellow numbers are the line spacing.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 168"><use href="#loose-paragraphs-tight-headlines-mic"/></svg>
+<div class="good">
+  <div class="name">Open mic<br/>on Thursday<i class="spot">1.1</i></div>
+  <div class="say">Bring a song, a poem or a story that’s nearly true. You get ten minutes, a stool and a warm crowd. Sign up at the bar by 7:30. First-timers go on early, and their first drink is on us. Clapping is free of charge.<i class="spot">1.5</i></div>
+</div>
+
+== followed: says ==
+The same page with the same words, in the same amount of room. The headline’s two lines sit close together, and the paragraph’s lines have space between them. The yellow blocks say 1.1 beside the headline and 1.5 beside the paragraph.
+
+== followed: caption ==
+The same words in the same room. The space went from the headline to the paragraph.
+
+== why ==
+Without space between the lines of a paragraph, it’s hard to tell one from the next. Too much of it in a headline, and one thought looks like two.
+
+== check it ==
+Find a paragraph: you should see a clear stripe of empty space between its lines. Then find a headline that takes two lines. It should look like one block, not two headlines.
+
+== tell your ai ==
+Set line spacing to at least 1.5 for paragraphs, and between 1 and 1.35 for headlines.
+
+== source ==
+Both numbers are from the US government’s design system. Line spacing is counted in text sizes: 1.5 on 16px text puts the lines 24px apart. What a loose headline looks like is our own view.
+<a href="https://designsystem.digital.gov/components/typography/">Typography on designsystem.digital.gov</a>
+
+== symbols ==
+<g id="loose-paragraphs-tight-headlines-mic"><path fill="var(--dark)" d="M0 0h288v168H0z"/><path fill="var(--light)" d="M100 0h88l64 168H36z"/><path fill="var(--ink)" d="M140 92h8v76h-8zM112 62h8q0 26 24 26t24-26h8q0 34-32 34t-32-34z"/><rect fill="var(--screen)" x="122" y="16" width="44" height="66" rx="22"/><path fill="var(--ink)" d="M122 54h44v5h-44zM132 26h24v4h-24zM129 35h30v4h-30zM129 44h30v4h-30z"/></g>
+
+== style ==
+.bad, .good { padding: 16px; }
+.name, .say { position: relative; width: 208px; }
+.name { font-weight: 900; font-size: 32px; margin-bottom: 16px; }
+.bad .name { line-height: 1.9; --one: 60.8px; }
+.good .name { line-height: 1.1; --one: 35.2px; }
+.bad .say { line-height: 1.1; --one: 17.6px; }
+.good .say { line-height: 1.5; --one: 24px; }
+.spot { position: absolute; left: 216px; bottom: 0; width: 40px; height: var(--one); display: grid; place-items: center; font-size: 16px; font-weight: 700; line-height: 1; }  /* as tall as one line and its space */
+.say .spot { font-size: 12px; }

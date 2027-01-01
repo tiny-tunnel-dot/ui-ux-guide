@@ -1,0 +1,49 @@
+kind: law
+name: Law of Proximity
+line: Put two things close and people read them as a pair.
+
+== broken: drawing ==
+<div class="scr" style="--h:364px">
+  <div class="ab">Join the club</div>
+  <div class="bd" style="gap:0;padding-top:4px">
+    <i class="gap"></i><span class="l">Full name</span><i class="gap"></i><span class="f"></span>
+    <i class="gap"></i><span class="l">Email</span><i class="gap"></i><span class="f"></span>
+    <i class="gap"></i><span class="l">Mobile number</span><i class="gap"></i><span class="f"></span>
+    <span class="btn" style="margin-top:14px">Sign up</span>
+  </div>
+</div>
+
+== broken: caption ==
+Same gap above and below, so whose label is it?
+
+== followed: drawing ==
+<div class="scr" style="--h:364px">
+  <div class="ab">Join the club</div>
+  <div class="bd" style="gap:0;padding-top:4px">
+    <i class="gap far"></i><span class="l">Full name</span><i class="gap near"></i><span class="f"></span>
+    <i class="gap far"></i><span class="l">Email</span><i class="gap near"></i><span class="f"></span>
+    <i class="gap far"></i><span class="l">Mobile number</span><i class="gap near"></i><span class="f"></span>
+    <span class="btn" style="margin-top:14px">Sign up</span>
+  </div>
+</div>
+
+== followed: caption ==
+Each label hugs its own box. No guessing.
+
+== when it matters ==
+Forms, menus, price lists: anywhere a word belongs to the thing beside it.
+
+== broken when ==
+The space between groups is the same as the space inside them, or a button sits nearer to the wrong thing than the right one.
+
+== do this ==
+Pull what belongs together close, and leave clearly more room between one group and the next. Fix the spacing before you add lines or boxes.
+
+== source ==
+Gestalt psychologists in Germany described this kind of grouping about a century ago. <a href="https://lawsofux.com/law-of-proximity/">Law of Proximity on lawsofux.com</a>
+
+== style ==
+/* Measuring bars at one side, so the gaps themselves stay clear and do the talking. */
+.gap { display: block; width: 24px; margin: 0 12px 0 auto; height: 18px; background: var(--yellow); border: 1.5px solid var(--ink); }
+.gap.far { height: 28px; }
+.gap.near { height: 8px; }

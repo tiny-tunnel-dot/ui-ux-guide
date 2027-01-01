@@ -1,0 +1,72 @@
+kind: rule
+status: done
+name: The main thing shows first
+line: Squint, or blur the screen: does it still stand out?
+backing: Rule of thumb
+
+== broken: drawing ==
+<div class="name">Your shuttle<svg viewBox="0 0 72 32"><use href="#the-main-thing-shows-first-bus"/></svg></div>
+<div class="ride">
+  <div>Leaves at<b>7:40</b><i class="bar"></i></div>
+  <div>From<b>Mill Street</b></div>
+  <div>Bus<b>Blue 2</b></div>
+  <div>Seat<b>14</b></div>
+</div>
+<div class="squint">Now<br>squint
+  <svg viewBox="0 0 288 296"><g fill="var(--ink)"><path d="M24 18h116v20H24z"/><path fill="var(--edge)" d="M200 14h68v28h-68z"/><path d="M24 80h64v11H24zM104 77h42v17h-42zM24 140h36v11H24zM104 137h98v17h-98zM24 200h28v11H24zM104 197h60v17h-60zM24 260h32v11H24zM104 257h22v17h-22z"/></g></svg>
+</div>
+
+== broken: says ==
+A phone screen called Your shuttle, with four lines the same size: leaves at 7:40, from Mill Street, bus Blue 2, seat 14. A short yellow bar marks 7:40. Below is a small blurred copy with no words, and all four lines are much the same smudge.
+
+== broken: caption ==
+When does it leave? All four lines are the same size, so you have to read them to find out.
+
+== followed: drawing ==
+<div class="name">Your shuttle<svg viewBox="0 0 72 32"><use href="#the-main-thing-shows-first-bus"/></svg></div>
+<div class="ride lead">
+  <div>Leaves at<b>7:40</b><i class="bar"></i></div>
+  <div>From<b>Mill Street</b></div>
+  <div>Bus<b>Blue 2</b></div>
+  <div>Seat<b>14</b></div>
+</div>
+<div class="squint">Now<br>squint
+  <svg viewBox="0 0 288 296"><g fill="var(--ink)"><path d="M24 18h116v20H24z"/><path fill="var(--edge)" d="M200 14h68v28h-68z"/><path d="M24 117h64v11H24zM104 96h160v52h-160zM24 200h36v11H24zM104 199h78v13h-78zM24 236h28v11H24zM104 235h48v13h-48zM24 272h32v11H24zM104 271h18v13h-18z"/></g></svg>
+</div>
+
+== followed: says ==
+The same screen with the same four lines in the same order. Now 7:40 is huge, with a tall yellow bar beside it, and the rest are smaller. In the blurred copy, the time is one big dark shape.
+
+== followed: caption ==
+The time is huge and the rest is quiet. Even blurred, you know where to look.
+
+== why ==
+If everything is the same size, nothing tells people where to start. They have to read all of it to find the one thing they came for.
+
+== check it ==
+Half close your eyes until the words go fuzzy. Whatever you can still make out should be the thing people came for.
+
+== tell your ai ==
+Make the one thing people came to this screen for the biggest and boldest thing on it, and keep everything else quieter. Then blur a screenshot: it should still be the first thing you see.
+
+== source ==
+Designers call it the squint test. Nielsen Norman Group describe it, and say to make what matters most the biggest.
+<a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/">Visual hierarchy on nngroup.com</a>
+
+== symbols ==
+<g id="the-main-thing-shows-first-bus"><path fill="var(--dark)" d="M4 2h60l6 14v10H4z"/><path fill="var(--light)" d="M9 7h11v9H9zM24 7h11v9H24zM39 7h11v9H39zM54 7h7l4 9H54z"/><circle cx="18" cy="26" r="6" fill="var(--ink)"/><circle cx="55" cy="26" r="6" fill="var(--ink)"/><circle cx="18" cy="26" r="2" fill="var(--screen)"/><circle cx="55" cy="26" r="2" fill="var(--screen)"/></g>
+
+== style ==
+/* The time's size is the lesson, so the yellow is a bar beside it, as tall as its line */
+.name { flex: none; height: 56px; padding: 0 16px 0 24px; display: flex; align-items: center; justify-content: space-between; font-weight: 900; font-size: 20px; }
+.name svg { width: 72px; height: 32px; }
+.ride { flex: none; height: 240px; display: grid; grid-template-rows: repeat(4, 1fr); }
+.ride div { position: relative; display: flex; align-items: center; margin: 0 16px 0 24px; border-top: 1px solid var(--ink); }
+.ride b { position: absolute; left: 88px; font-size: 20px; font-weight: 700; }
+.bar { position: absolute; left: -24px; top: -1px; bottom: -1px; width: 12px; background: var(--yellow); border: 2px solid var(--ink); border-left: 0; }
+.lead { grid-template-rows: 132px repeat(3, 1fr); }
+.lead b { font-size: 16px; }
+.lead div:first-child b { font-size: 72px; font-weight: 900; line-height: 1; }
+.squint { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 24px; background: var(--ink); color: var(--screen); font-weight: 700; }
+.squint svg { width: 152px; height: 156px; background: var(--screen); }
+.squint g { filter: blur(7px); }

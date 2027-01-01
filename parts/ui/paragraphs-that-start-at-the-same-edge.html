@@ -1,0 +1,72 @@
+kind: rule
+status: done
+name: Paragraphs that start at the same edge
+line: Left-align anything longer than a line or two, and don’t stretch it to both edges.
+backing: Guideline
+
+== broken: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#paragraphs-that-start-at-the-same-edge-dart"/></svg>
+<div class="name">House rules</div>
+<div class="say mid">
+  <div><i class="spot"></i>Be kind to the bartenders and</div>
+  <div><i class="spot"></i>each other. Leave your</div>
+  <div><i class="spot"></i>skateboard at the front door.</div>
+  <div><i class="spot"></i>Dogs are fine out on the patio.</div>
+  <div><i class="spot"></i>Kids are welcome until eight.</div>
+  <div><i class="spot"></i>Everybody takes turns at the</div>
+  <div><i class="spot"></i>dartboard. Last call is at</div>
+  <div><i class="spot"></i>midnight. Need a ride home?</div>
+  <div><i class="spot"></i>Just ask.</div>
+</div>
+
+== broken: says ==
+A bar’s page with a dartboard at the top and the heading House rules. Under it, one paragraph of nine lines is centered, so the lines start in different places. A small yellow bar at the start of each line steps in and out down the page.
+
+== broken: caption ==
+Follow the yellow bars. The lines start all over the place, so you hunt for each one.
+
+== followed: drawing ==
+<svg class="art" viewBox="0 0 288 176"><use href="#paragraphs-that-start-at-the-same-edge-dart"/></svg>
+<div class="name">House rules</div>
+<div class="say">
+  <div>Be kind to the bartenders and</div>
+  <div>each other. Leave your</div>
+  <div>skateboard at the front door.</div>
+  <div>Dogs are fine out on the patio.</div>
+  <div>Kids are welcome until eight.</div>
+  <div>Everybody takes turns at the</div>
+  <div>dartboard. Last call is at</div>
+  <div>midnight. Need a ride home?</div>
+  <div>Just ask.</div>
+  <i class="spot"></i>
+</div>
+
+== followed: says ==
+The same page and the same paragraph, with the same words on each line. All nine lines start at the same left edge, and the yellow bar beside them runs straight down.
+
+== followed: caption ==
+The same words from the left. The yellow bar is one straight edge, so you always know where to go back to.
+
+== why ==
+With one straight edge, your eye knows where each new line starts. Center a paragraph and you have to find it again every time.
+
+== check it ==
+Put a finger where the first line starts and slide it straight down. Every line should start right beside it.
+
+== tell your ai ==
+Left-align any text longer than two lines. Don’t center it, and don’t justify it, which means stretching it to both edges.
+
+== source ==
+The US government’s design system says to line text up on the left, and that browsers don’t yet stretch it to both edges well enough. It says centered text has its place. “A line or two” is where we draw that line.
+<a href="https://designsystem.digital.gov/components/typography/">Typography on designsystem.digital.gov</a>
+
+== symbols ==
+<g id="paragraphs-that-start-at-the-same-edge-dart"><path fill="var(--light)" d="M0 0h288v176H0z"/><path fill="var(--dark)" d="M144 0h144v176H144z"/><circle fill="var(--ink)" cx="144" cy="88" r="76"/><circle fill="var(--screen)" cx="144" cy="88" r="64"/><path fill="var(--edge)" d="M144 88V24A64 64 0 0 1 189.3 42.7zM144 88H208A64 64 0 0 1 189.3 133.3zM144 88V152A64 64 0 0 1 98.7 133.3zM144 88H80A64 64 0 0 1 98.7 42.7z"/><circle fill="none" stroke="var(--ink)" stroke-width="6" cx="144" cy="88" r="38"/><circle fill="var(--ink)" cx="144" cy="88" r="14"/><circle fill="var(--light)" cx="144" cy="88" r="6"/></g>
+
+== style ==
+.name { flex: none; padding: 24px 32px 16px; font-weight: 900; font-size: 24px; line-height: 1; }
+.say { position: relative; margin-left: 32px; width: 240px; line-height: 24px; white-space: nowrap; }
+.say div { position: relative; width: max-content; }
+.mid div { margin: 0 auto; }
+.say .spot { position: absolute; left: -20px; top: 0; width: 12px; height: 100%; }
+.mid .spot { top: 2px; height: 20px; }

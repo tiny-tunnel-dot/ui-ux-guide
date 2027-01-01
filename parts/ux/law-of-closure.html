@@ -1,0 +1,55 @@
+kind: law
+name: Law of Closure
+line: Show part of a thing and the mind fills in the rest.
+
+== broken: drawing ==
+<div class="scr" style="--h:264px">
+  <div class="ab">The back room</div>
+  <svg viewBox="0 0 284 164" width="284" height="164" style="display:block">
+    <g stroke="var(--ink)" stroke-width="2"><rect x="15" y="14" width="98" height="136" rx="8" style="fill:var(--soft)"/><rect x="125" y="14" width="98" height="136" rx="8" style="fill:var(--soft)"/><rect x="235" y="14" width="34" height="136" class="miss"/></g>
+    <use href="#law-of-closure-shot1" x="14" y="14"/><use href="#law-of-closure-shot2" x="124" y="14"/>
+  </svg>
+  <span class="btn low">Book the room</span>
+</div>
+<div class="meter"><span>There are six photos in this row</span><span class="pips six"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+
+== broken: caption ==
+Two whole photos, and nothing at the edge. It looks finished, but there are four more.
+
+== followed: drawing ==
+<div class="scr" style="--h:264px">
+  <div class="ab">The back room</div>
+  <svg viewBox="0 0 284 164" width="284" height="164" style="display:block">
+    <g stroke="var(--ink)" stroke-width="2"><rect x="15" y="14" width="98" height="136" rx="8" style="fill:var(--soft)"/><rect x="125" y="14" width="98" height="136" rx="8" style="fill:var(--soft)"/><rect x="235" y="14" width="98" height="136" rx="8" fill="var(--yellow)"/></g>
+    <use href="#law-of-closure-shot1" x="14" y="14"/><use href="#law-of-closure-shot2" x="124" y="14"/><use href="#law-of-closure-shot3" x="234" y="14"/>
+  </svg>
+  <span class="btn low">Book the room</span>
+</div>
+<div class="meter"><span>There are six photos in this row</span><span class="pips six"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+
+== followed: caption ==
+The same two, and part of a third at the edge. Now you can tell the row goes on.
+
+== when it matters ==
+Rows you swipe, pages that scroll, and simple logos and icons.
+
+== broken when ==
+The screen looks finished when it isn’t, so people can miss the rest.
+
+== do this ==
+Let the edge cut through the next thing, and show enough of it that people can tell what it is. A thin sliver is easy to miss.
+
+== in short ==
+When a row or a page has more than fits on the screen, let the edge cut through the next thing. Show enough of it that people can tell what it is.
+
+== source ==
+One of the principles the Gestalt psychologists worked out early in the 1900s. <a href="https://www.nngroup.com/articles/principle-closure/">Principle of closure on nngroup.com</a>
+
+== symbols ==
+<g id="law-of-closure-shot1" fill="none" stroke="var(--ink)" stroke-width="3"><path d="M20 78h60M50 78v42M34 120h32M8 84v36M8 104h16v16M92 84v36M92 104H76v16"/><path d="M2 19q48 33 96 0"/><path fill="var(--ink)" stroke="none" d="M20 28h8v9h-8zM46 34h8v9h-8zM72 28h8v9h-8z"/></g>
+<g id="law-of-closure-shot2" fill="none" stroke="var(--ink)" stroke-width="3"><circle cx="50" cy="66" r="40" fill="var(--ink)"/><circle cx="50" cy="66" r="22" style="stroke:var(--screen)" stroke-width="26" stroke-dasharray="6.912"/><circle cx="50" cy="66" r="22" style="stroke:var(--soft)" stroke-width="4"/><circle cx="50" cy="66" r="6" style="fill:var(--screen)"/></g>
+<g id="law-of-closure-shot3" fill="none" stroke="var(--ink)" stroke-width="3"><path stroke-width="6" d="M27 60H18q-8 0-8 8v26q0 8 8 8h9"/><path style="fill:var(--screen)" d="M27 48h50v70H27z"/><path d="M39 62v44M52 62v44M65 62v44"/><path style="fill:var(--screen)" d="M24 50a10 10 0 0 1 4-18 13 13 0 0 1 24-4 13 13 0 0 1 24 4 10 10 0 0 1 4 18z"/></g>
+
+== style ==
+.pips.six { grid-template: 24px / repeat(6, 1fr); }
+.pips.six i { height: 24px; background: var(--screen); }

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Made by build.py from parts/. Change a part, then run: python3 build.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>A field guide to UI &amp; UX</title>
+<meta name="description" content="See what’s wrong with a screen, and know what to tell your AI to fix it. Every rule is drawn twice, broken and then followed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a9c9ee' d='M0 0h16v32H0z'/%3E%3Cpath fill='%2313224f' d='M16 0h16v32H16z'/%3E%3C/svg%3E">
+<script>document.documentElement.className = 'g-scripts'; /* lets the copy buttons show */</script>
+<!--
+The words, drawings and code on this page are free to use under the MIT license. Keep this notice with any copy.
+
+{{license}}
+
+{{font license}}
+-->
+<style>
+{{fonts}}
+</style>
+<style>
+{{page style}}
+
+{{drawing style}}
+
+/* Each entry's own drawings, from its part */
+{{own styles}}
+</style>
+</head>
+<body>
+<svg class="g-defs" aria-hidden="true" focusable="false">
+{{icons}}
+{{own symbols}}
+</svg>
+<a class="g-skip" href="#ui">Skip to the rules</a>
+
+<fieldset class="g-pick">
+<legend class="g-hide">Colors</legend>
+<label style="--a:#a9c9ee;--b:#13224f"><input type="radio" name="colors" id="c-blue" checked><i aria-hidden="true"></i><span>Blue hour</span></label>
+<label style="--a:#f0a650;--b:#45101a"><input type="radio" name="colors" id="c-old"><i aria-hidden="true"></i><span class="g-cut">Old Fashioned</span></label>
+<label style="--a:#c9cac5;--b:#1b1c1f"><input type="radio" name="colors" id="c-stone"><i aria-hidden="true"></i><span>Stone and ink</span></label>
+</fieldset>
+<script>
+{{color script}}
+</script>
+
+<nav class="g-bar g-two" aria-label="On this page">
+<div class="g-l"><a href="#ui">UI: does it look right?</a></div>
+<div class="g-r"><a href="#ux">UX: does it make sense?</a><a class="g-to-copy" href="#copy"><span class="g-short" aria-hidden="true">Copy</span><span class="g-long">Give these rules to your AI</span></a></div>
+</nav>
+
+<main>
+<header>
+<h1 class="g-cut"><span class="g-over">A field guide to </span><span class="g-ui">UI </span><span class="g-hide">&amp; </span><span class="g-ux">UX</span></h1>
+<div class="g-lead g-two"><div class="g-l"><p>See what’s wrong with a screen, and know what to tell your AI to fix it.</p></div><div class="g-r"><p>Open a rule to see it broken, then followed.</p></div></div>
+</header>
+
+<section class="g-copy g-two g-turn g-edge" id="copy" aria-labelledby="copy-h">
+<div class="g-l">
+<h2 id="copy-h">Give these rules to your AI</h2>
+<p class="g-js">You get one line for each rule and law. Paste them into a chat with your AI and type “Follow these from now on.” The 9 methods aren’t in there, but “Copy everything”, under More, has them.</p>
+<p class="g-js">Using a coding tool? Ask it to save them in its instructions file, often called CLAUDE.md or AGENTS.md.</p>
+<p class="g-no-js">Open this page in your AI, and ask it to use the rules on what you’re building.</p>
+</div>
+<div class="g-r">
+<div class="g-split g-js">
+{{copy button}}
+<details class="g-more"><summary><span>More<span class="g-hide"> ways to copy</span></span><svg class="g-i" aria-hidden="true"><use href="#g-down"/></svg></summary>
+<ul role="list">
+<li><button type="button" data-copy="full"><svg class="g-i" aria-hidden="true"><use href="#g-copy"/></svg><span><b data-label>Copy everything</b><small>Every rule, with the reasons</small></span><span class="g-done"><svg class="g-i" aria-hidden="true"><use href="#g-tick"/></svg></span></button></li>
+<li><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Farcade.line7.works%2Farcade%2Fux-laws%20and%20help%20me%20use%20it%20on%20the%20app%20I%27m%20building." target="_blank" rel="noopener"><svg class="g-i" aria-hidden="true"><use href="#g-chat"/></svg><span><b>Open in Claude</b><small>Starts a chat about using these on your app</small></span><svg class="g-i" aria-hidden="true"><use href="#g-out"/></svg></a></li>
+<li><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Farcade.line7.works%2Farcade%2Fux-laws%20and%20help%20me%20use%20it%20on%20the%20app%20I%27m%20building." target="_blank" rel="noopener"><svg class="g-i" aria-hidden="true"><use href="#g-chat"/></svg><span><b>Open in ChatGPT</b><small>Starts a chat about using these on your app</small></span><svg class="g-i" aria-hidden="true"><use href="#g-out"/></svg></a></li>
+</ul></details>
+</div>
+<div class="g-no-js g-btns">
+<a class="g-btn" href="https://claude.ai/new?q=Read%20https%3A%2F%2Farcade.line7.works%2Farcade%2Fux-laws%20and%20help%20me%20use%20it%20on%20the%20app%20I%27m%20building." target="_blank" rel="noopener">Open in Claude<svg class="g-i" aria-hidden="true"><use href="#g-out"/></svg></a>
+<a class="g-btn" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Farcade.line7.works%2Farcade%2Fux-laws%20and%20help%20me%20use%20it%20on%20the%20app%20I%27m%20building." target="_blank" rel="noopener">Open in ChatGPT<svg class="g-i" aria-hidden="true"><use href="#g-out"/></svg></a>
+</div>
+<div class="g-skill">
+<p>Already built a page? The skill has your AI use it, then lists every rule and law it breaks, with a fix for each.</p>
+<a class="g-btn" href="https://github.com/tiny-tunnel-dot/ui-ux-guide#get-the-skill" target="_blank" rel="noopener">Get the skill<svg class="g-i" aria-hidden="true"><use href="#g-out"/></svg></a>
+</div>
+</div>
+</section>
+
+{{ui}}
+
+{{ux}}
+</main>
+
+<footer class="g-foot g-two g-turn g-edge">
+<div class="g-l">
+<p>Jon Yablonski collected 30 of the laws at <a href="https://lawsofux.com/">lawsofux.com</a>, and his site is the place to go deeper on them. The list of ideas in the UX half also draws on his card deck, <a href="https://pipdecks.com/products/laws-of-ux">Laws of UX, from Pip Decks</a>.</p>
+<p>The wording and drawings here are our own. We aren’t affiliated with him, his site or Pip Decks. The people and places in the drawings are made up.</p>
+</div>
+<div class="g-r">
+<a href="#copy">Give these rules to your AI</a>
+<p>Made by Line 7</p>
+</div>
+</footer>
+
+<p class="g-hide" role="status" id="g-said"></p>
+<dialog class="g-byhand" aria-labelledby="g-byhand-h">
+<h5 id="g-byhand-h">Your browser stopped the copy</h5>
+<p>The text below is selected, so you can copy it yourself. On a computer, press Ctrl and C, or Command and C on a Mac. On a phone, hold your finger on it and pick Copy.</p>
+<textarea readonly aria-label="The text to copy" rows="8"></textarea>
+<form method="dialog"><button class="g-btn">Close</button></form>
+</dialog>
+<!-- What the copy buttons copy. The short and full text is also in rules/ -->
+<pre hidden>{{lead text}}</pre>
+<pre hidden id="text-short" data-text="short">{{short text}}</pre>
+<pre hidden id="text-full" data-text="full">{{full text}}</pre>
+<script>
+{{copy script}}
+</script>
+</body>
+</html>

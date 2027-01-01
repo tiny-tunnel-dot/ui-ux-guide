@@ -1,0 +1,61 @@
+kind: rule
+status: done
+name: Text that stands out
+line: At least <b>4.5 to 1</b> against what’s behind it, or 3 to 1 for big text.
+number: 4.5| to 1
+backing: Standard
+
+== broken: drawing ==
+<div class="pass">
+  <svg class="art" viewBox="0 0 256 168"><use href="#text-that-stands-out-green"/></svg>
+  <div class="on"><b>Guest pass</b><span>Saturday, June 13</span></div>
+  <div class="tear"></div>
+  <div class="on"><span>Gate code</span><svg class="code band" viewBox="0 0 152 56"><text x="4" y="46" fill="var(--line)">4827</text></svg><span>Type it in at the gate.</span></div>
+</div>
+
+== broken: says ==
+A golf club’s guest pass, shaped like a ticket: a flag on a green, then Guest pass and Saturday, June 13 in dark ink. Below the tear line is the gate code, 4827. It’s big, with a yellow frame round it, but it’s in a gray so pale it nearly vanishes.
+
+== broken: caption ==
+The gate code is the one thing you need, and it’s the hardest thing to see.
+
+== followed: drawing ==
+<div class="pass">
+  <svg class="art" viewBox="0 0 256 168"><use href="#text-that-stands-out-green"/></svg>
+  <div class="on"><b>Guest pass</b><span>Saturday, June 13</span></div>
+  <div class="tear"></div>
+  <div class="on"><span>Gate code</span><svg class="code band" viewBox="0 0 152 56"><text x="4" y="46" fill="var(--ink)">4827</text></svg><span>Type it in at the gate.</span></div>
+</div>
+
+== followed: says ==
+The same guest pass with everything in the same place. Inside the yellow frame, the gate code, 4827, is in the same dark ink as the other words.
+
+== followed: caption ==
+The same code in dark ink. You can read it from the driver’s seat.
+
+== why ==
+Pale words are hard work, and they get harder for most of us with age. Pale gray on a pale screen can look tidy to you and blank to a customer.
+
+== check it ==
+Turn your phone’s brightness most of the way down. Any words that fade before the rest are too pale.
+
+== tell your ai ==
+Give all text a contrast of at least 4.5 to 1. That’s how far its color stands out from what’s behind it, and higher is easier to read. Big text, from 24px or 19px bold, can go down to 3 to 1. Measure every pair of colors, and fix any that fall short.
+
+== source ==
+It’s in WCAG, the standard for making websites work for everyone, at level AA. The brightness test is ours, and it’s only a rough one: your AI can measure the real number.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contrast on w3.org</a>
+
+== symbols ==
+<g id="text-that-stands-out-green"><path fill="var(--light)" d="M0 0h256v168H0z"/><circle fill="var(--screen)" cx="190" cy="66" r="34"/><path fill="var(--line)" d="M0 112q70-44 148-14t108-8v78H0z"/><path fill="var(--edge)" d="M0 140q110-34 256-4v32H0z"/><path fill="var(--ink)" d="M92 24h5v118h-5z"/><path fill="var(--dark)" d="M97 24l54 19-54 19z"/><ellipse fill="var(--ink)" cx="94" cy="142" rx="16" ry="4"/><circle fill="var(--screen)" cx="136" cy="142" r="6"/></g>
+
+== style ==
+.pass { position: relative; margin: 16px; height: 448px; background: var(--screen); }
+.on { display: grid; padding: 24px 16px 0; }
+.on b { font-weight: 900; font-size: 24px; line-height: 1; margin-bottom: 8px; }
+.code { width: 152px; height: 56px; margin: 16px -4px; }
+.code text { font-size: 48px; font-weight: 800; letter-spacing: 6px; }
+.tear { position: relative; height: 24px; margin: 16px 16px -16px; background: linear-gradient(90deg, var(--ink) 50%, transparent 0) 2px 50% / 8px 2px repeat-x; }
+.tear::before, .tear::after { content: ""; position: absolute; left: -28px; width: 24px; height: 24px; border-radius: 50%; background: var(--dark); }
+.tear::after { left: 228px; }
+& { background: var(--dark); }

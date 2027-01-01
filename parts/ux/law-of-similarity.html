@@ -1,0 +1,47 @@
+kind: law
+name: Law of Similarity
+line: Things that look alike get treated alike.
+
+== broken: drawing ==
+<div class="scr" style="--h:290px">
+  <div class="ab">This week</div>
+  <div style="padding:0 14px">
+    <div class="ev"><span><b>Trivia night</b><span class="sub">Thursday, 7 PM</span></span><span class="btn sm band" style="border-radius:99px">Book</span></div>
+    <div class="ev"><span><b>Live jazz</b><span class="sub">Friday, 8 PM</span></span><span class="y" style="font-size:13px;padding:2px 5px">Book</span></div>
+    <div class="ev"><span><b>Chili cook-off</b><span class="sub">Sunday, 2 PM</span></span><b class="y" style="border-left:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:5px 9px;font-style:italic;font-size:16px;font-weight:900">BOOK &rsaquo;</b></div>
+    <p style="padding-top:20px;font-size:14px"><span class="y" style="padding:5px 7px 9px;margin-left:-7px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none">Doors open an hour early</span></p>
+  </div>
+</div>
+
+== broken: caption ==
+Three ways to say “Book”, and the underlined bit does nothing.
+
+== followed: drawing ==
+<div class="scr" style="--h:290px">
+  <div class="ab">This week</div>
+  <div style="padding:0 14px">
+    <div class="ev"><span><b>Trivia night</b><span class="sub">Thursday, 7 PM</span></span><span class="btn sm y">Book</span></div>
+    <div class="ev"><span><b>Live jazz</b><span class="sub">Friday, 8 PM</span></span><span class="btn sm y">Book</span></div>
+    <div class="ev"><span><b>Chili cook-off</b><span class="sub">Sunday, 2 PM</span></span><span class="btn sm y">Book</span></div>
+    <p style="padding-top:20px;font-size:14px">Doors open an hour early</p>
+  </div>
+</div>
+
+== followed: caption ==
+Everything you can tap matches. Nothing else does.
+
+== when it matters ==
+Buttons, links, tags and prices: anything that shows up more than once.
+
+== broken when ==
+The same job looks different from place to place, or plain text is dressed up like something you can tap.
+
+== do this ==
+Pick one look for each job and keep it everywhere. If it can’t be tapped, don’t let it look as if it can.
+
+== source ==
+Another of the grouping rules from the Gestalt psychologists, early in the 1900s. <a href="https://lawsofux.com/law-of-similarity/">Law of Similarity on lawsofux.com</a>
+
+== style ==
+.ev { display: flex; align-items: center; justify-content: space-between; height: 62px; border-bottom: 1.5px solid var(--line); }
+.ev b { display: block; font-size: 14px; }

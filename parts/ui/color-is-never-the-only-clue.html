@@ -1,0 +1,72 @@
+kind: rule
+status: done
+name: Color is never the only clue
+line: Turn the screen gray: can you still tell a yes from a no?
+backing: Standard
+own colors: a green to go with the red, because telling them apart is the lesson
+
+== broken: drawing ==
+<div class="top">Saturday tee times</div>
+<div class="row">8:10<b class="miss"></b><i class="full"></i></div>
+<div class="row">8:20<b class="miss"></b><i class="free"></i></div>
+<div class="row">8:30<b class="miss"></b><i class="full"></i></div>
+<div class="test">With the color gone</div>
+<div class="gray">
+  <div class="top">Saturday tee times</div>
+  <div class="row">8:10<b class="miss"></b><i class="full"></i></div>
+  <div class="row">8:20<b class="miss"></b><i class="free"></i></div>
+  <div class="row">8:30<b class="miss"></b><i class="full"></i></div>
+</div>
+
+== broken: says ==
+A list of Saturday tee times, drawn twice. In color, 8:10 has a red dot, 8:20 a green one and 8:30 a red one. Beside each dot, a dashed yellow box is empty where a word should be. With the color gone, all three dots look the same.
+
+== broken: caption ==
+Green is free and red is full. Take the color away and nobody can tell.
+
+== followed: drawing ==
+<div class="top">Saturday tee times</div>
+<div class="row">8:10<b class="spot">Full</b><i class="full"></i></div>
+<div class="row">8:20<b class="spot">Free</b><i class="free"></i></div>
+<div class="row">8:30<b class="spot">Full</b><i class="full"></i></div>
+<div class="test">With the color gone</div>
+<div class="gray">
+  <div class="top">Saturday tee times</div>
+  <div class="row">8:10<b class="spot">Full</b><i class="full"></i></div>
+  <div class="row">8:20<b class="spot">Free</b><i class="free"></i></div>
+  <div class="row">8:30<b class="spot">Full</b><i class="full"></i></div>
+</div>
+
+== followed: says ==
+The same list, drawn twice, with a word on a yellow block beside each dot, where the empty boxes were: Full, Free, Full. With the color gone, you can still read which time is free.
+
+== followed: caption ==
+The same dots with a word beside each. It works in color or in gray.
+
+== why ==
+About 1 in 12 men are color-blind, and red and green are the two most often mixed up. If color is the only clue, they miss it.
+
+== check it ==
+Take a screenshot and make it black and white in your photo app. Can you still tell what’s wrong, what’s fine and what you can tap?
+
+== tell your ai ==
+Never let color carry the meaning alone. Put a word beside it, or change the shape too, on errors, statuses, charts and links. The screen has to make sense in black and white.
+
+== source ==
+It’s in WCAG, the standard for making websites work for everyone, at its lowest level, A. The 1 in 12 comes from the US National Eye Institute.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Use of color on w3.org</a>
+<a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness">Color blindness on nei.nih.gov</a>
+
+== style ==
+--h: 488px;
+--free: #176032;  /* each green turns into the very same gray as that set's red */
+.top { min-height: 48px; }
+.row { min-height: 52px; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; justify-content: flex-start; }
+.row b { display: grid; place-items: center; width: 72px; height: 32px; margin-left: auto; font-weight: 700; }
+.row i { width: 28px; height: 28px; border-radius: 50%; }
+.full { background: var(--red); }
+.free { background: var(--free); }
+.test { display: grid; place-items: center; height: 80px; background: var(--ink); color: var(--pale); font-weight: 700; }
+.gray { background: var(--screen); filter: grayscale(1); }  /* its own background, or the screen's color shows through */
+html:has(#c-old:checked) & { --free: #124526; }
+html:has(#c-stone:checked) & { --free: #13532d; }

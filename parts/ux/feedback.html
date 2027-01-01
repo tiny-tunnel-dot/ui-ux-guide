@@ -1,0 +1,38 @@
+kind: law
+name: Feedback
+line: After every tap, say what happened.
+
+== broken: drawing ==
+<div class="meter"><span>You tap “Order”</span>
+  <div class="scr" style="--h:164px"><div class="bd"><span class="li" style="font-size:16px;height:30px"><b>Pale ale</b>$7.00</span><span class="btn">Order</span></div></div>
+  <span style="padding-top:8px">After you tap</span>
+  <div class="scr" style="--h:164px"><div class="bd"><span class="li" style="font-size:16px;height:30px"><b>Pale ale</b>$7.00</span><span class="btn">Order</span><span class="miss" style="height:50px"></span></div></div>
+</div>
+
+== broken: caption ==
+Before and after look the same. Did it go through? Better tap again.
+
+== followed: drawing ==
+<div class="meter"><span>You tap “Order”</span>
+  <div class="scr" style="--h:164px"><div class="bd"><span class="li" style="font-size:16px;height:30px"><b>Pale ale</b>$7.00</span><span class="btn">Order</span></div></div>
+  <span style="padding-top:8px">After you tap</span>
+  <div class="scr" style="--h:164px"><div class="bd"><span class="li" style="font-size:16px;height:30px"><b>Pale ale</b>$7.00</span><span class="btn">Order</span><span class="say y" style="height:50px"><svg class="i"><use href="#tick"/></svg>One pale ale ordered. It’ll be with you by 7:20.</span></div></div>
+</div>
+
+== followed: caption ==
+It says what you ordered and when it’s coming. You can relax.
+
+== when it matters ==
+Orders, payments, bookings, saves: any tap where people would worry if they heard nothing.
+
+== broken when ==
+The only way to know if it worked is to do it again, or go and ask someone.
+
+== do this ==
+Say what went through and what comes next, right where they tapped. If it failed, say that too. Doherty Threshold is about how fast you answer. This is about answering at all.
+
+== in short ==
+After every order, payment, booking or save, say what went through and what comes next, right where they tapped. If it failed, say that too.
+
+== source ==
+It’s part of the first of Jakob Nielsen’s ten rules of thumb for screens: keep people informed about what’s going on. <a href="https://www.nngroup.com/articles/visibility-system-status/">Visibility of system status on nngroup.com</a>
